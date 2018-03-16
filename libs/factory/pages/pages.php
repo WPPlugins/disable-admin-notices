@@ -9,14 +9,14 @@
  * @since 1.0.0
  */
 
-add_action('admin_menu', 'FactoryPages322::actionAdminMenu');
+add_action('admin_menu', 'FactoryPages324::actionAdminMenu');
 
 /**
  * A base class to manage pages. 
  * 
  * @since 1.0.0
  */
-class FactoryPages322 {
+class FactoryPages324 {
 
     private static $pages = array();
 
@@ -44,6 +44,6 @@ class FactoryPages322 {
     }
 }
 
-function factory_pages_322_get_page_id( $plugin, $pureId ) {
+function factory_pages_324_get_page_id( $plugin, $pureId ) {
     return $pureId . '-' . $plugin->pluginName;
 }

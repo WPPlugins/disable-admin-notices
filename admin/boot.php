@@ -6,66 +6,49 @@
 	 * @version 1.0
 	 */
 
-	require(WBCR_DAN_PLUGIN_DIR . '/admin/pages/notices.php');
+	require(WBCR_DAN_PLUGIN_DIR . '/admin/options.php');
 
 	if( !defined('LOADING_DISABLE_ADMIN_NOTICES_AS_ADDON') ) {
 		require(WBCR_DAN_PLUGIN_DIR . '/admin/pages/more-features.php');
+		require(WBCR_DAN_PLUGIN_DIR . '/admin/pages/notices.php');
 	}
 
 	if( isset($_REQUEST['action']) && $_REQUEST['action'] == 'wbcr_clearfy_hide_notices' ) {
 		require(WBCR_DAN_PLUGIN_DIR . '/admin/ajax/hide-notice.php');
 	}
 
+	function wbcr_dan_rating_widget_url($page_url, $plugin_name)
+	{
+		if( $plugin_name == 'wbcr_dan' ) {
+			return 'https://goo.gl/68ucHp';
+		}
+
+		return $page_url;
+	}
+
+	add_filter('wbcr_factory_imppage_rating_widget_url', 'wbcr_dan_rating_widget_url', 10, 2);
+
 	function wbcr_dan_group_options($options)
 	{
 		$options[] = array(
-			'name' => 'disable_comments',
-			'title' => __('Disable comments on the entire site', 'disable-admin-notices'),
-			'tags' => array('disable_all_comments'),
-			'values' => array('disable_all_comments' => 'disable_comments')
+			'name' => 'hide_admin_notices',
+			'title' => __('Hide admin notices', 'disable-admin-notices'),
+			'tags' => array(),
+			'values' => array('hide_admin_notices' => 'only_selected')
 		);
 		$options[] = array(
-			'name' => 'disable_comments_for_post_types',
-			'title' => __('Select post types', 'disable-admin-notices'),
+			'name' => 'show_notices_in_adminbar',
+			'title' => __('Enable hidden notices in adminbar', 'disable-admin-notices'),
 			'tags' => array()
 		);
 		$options[] = array(
-			'name' => 'comment_text_convert_links_pseudo',
-			'title' => __('Replace external links in comments on the JavaScript code', 'disable-admin-notices'),
-			'tags' => array('recommended', 'seo_optimize')
-		);
-		$options[] = array(
-			'name' => 'pseudo_comment_author_link',
-			'title' => __('Replace external links from comment authors on the JavaScript code', 'disable-admin-notices'),
-			'tags' => array('recommended', 'seo_optimize')
-		);
-		$options[] = array(
-			'name' => 'remove_x_pingback',
-			'title' => __('Disable X-Pingback', 'disable-admin-notices'),
-			'tags' => array('recommended', 'defence', 'disable_all_comments')
-		);
-		$options[] = array(
-			'name' => 'remove_url_from_comment_form',
-			'title' => __('Remove field "site" in comment form', 'disable-admin-notices'),
+			'name' => 'hidden_notices',
+			'title' => __('Hidden notices', 'disable-admin-notices'),
 			'tags' => array()
 		);
 
 		return $options;
 	}
-
-	add_filter("wbcr_clearfy_group_options", 'wbcr_dan_group_options');
-
-	function wbcr_dan_allow_quick_mods($mods)
-	{
-		$mods['disable_all_comments'] = array(
-			'title' => __('Disable all comments', 'disable-admin-notices'),
-			'icon' => 'dashicons-testimonial'
-		);
-		
-		return $mods;
-	}
-
-	add_filter("wbcr_clearfy_allow_quick_mods", 'wbcr_dan_allow_quick_mods');
 
 	function wbcr_dan_set_plugin_meta($links, $file)
 	{
@@ -75,6 +58,8 @@
 
 		return $links;
 	}
+
+	add_filter("wbcr_clearfy_group_options", 'wbcr_dan_group_options');
 
 	if( !defined('LOADING_DISABLE_ADMIN_NOTICES_AS_ADDON') ) {
 		add_filter('plugin_row_meta', 'wbcr_dan_set_plugin_meta', 10, 2);

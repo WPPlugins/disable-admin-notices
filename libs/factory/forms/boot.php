@@ -120,6 +120,16 @@
 					'include' => FACTORY_FORMS_329_DIR . '/controls/textbox.php'
 				),
 				array(
+					'type' => 'multiple-textbox',
+					'class' => 'FactoryForms329_MultipleTextboxControl',
+					'include' => FACTORY_FORMS_329_DIR . '/controls/multiple-textbox.php'
+				),
+				array(
+					'type' => 'datetimepicker-range',
+					'class' => 'FactoryForms329_DatepickerRangeControl',
+					'include' => FACTORY_FORMS_329_DIR . '/controls/datepicker-range.php'
+				),
+				array(
 					'type' => 'url',
 					'class' => 'FactoryForms329_UrlControl',
 					'include' => FACTORY_FORMS_329_DIR . '/controls/url.php'

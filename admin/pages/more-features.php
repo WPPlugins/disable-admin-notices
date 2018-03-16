@@ -5,8 +5,8 @@
 	 *
 	 * @since 1.0.0
 	 */
-	class WbcrHan_MoreFeaturesPage extends FactoryClearfy101_MoreFeaturesPage {
+	class WbcrHan_MoreFeaturesPage extends FactoryClearfy102_MoreFeaturesPage {
 
 	}
 
-	FactoryPages322::register($wbcr_dan_plugin, 'WbcrHan_MoreFeaturesPage');
+	FactoryPages324::register($wbcr_dan_plugin, 'WbcrHan_MoreFeaturesPage');

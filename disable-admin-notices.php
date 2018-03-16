@@ -1,10 +1,10 @@
 <?php
 	/**
-	 * Plugin Name: Webcraftic disable admin notices individually
+	 * Plugin Name: Webcraftic Disable Admin Notices Individually
 	 * Plugin URI: https://wordpress.org/plugins/disable-admin-notices/
 	 * Description: Disable admin notices plugin gives you the option to hide updates warnings and inline notices in the admin panel.
 	 * Author: Webcraftic <wordpress.webraftic@gmail.com>
-	 * Version: 1.0.0
+	 * Version: 1.0.2
 	 * Text Domain: disable-admin-notices
 	 * Domain Path: /languages/
 	 */
@@ -52,7 +52,7 @@
 				$wbcr_dan_plugin = new Factory326_Plugin(__FILE__, array(
 					'name' => 'wbcr_dan',
 					'title' => __('Webcraftic disable admin notices', 'disable-admin-notices'),
-					'version' => '1.0.0',
+					'version' => '1.0.2',
 					'host' => 'wordpress.org',
 					'url' => 'https://wordpress.org/plugins/disable-admin-notices/',
 					'assembly' => 'free',
@@ -63,11 +63,11 @@
 				$wbcr_dan_plugin->load(array(
 					array('libs/factory/bootstrap', 'factory_bootstrap_330', 'admin'),
 					array('libs/factory/forms', 'factory_forms_329', 'admin'),
-					array('libs/factory/pages', 'factory_pages_322', 'admin'),
-					array('libs/factory/clearfy', 'factory_clearfy_101', 'all')
+					array('libs/factory/pages', 'factory_pages_324', 'admin'),
+					array('libs/factory/clearfy', 'factory_clearfy_102', 'all')
 				));
 			}
-
+			
 			// loading other files
 			if( is_admin() ) {
 				require(WBCR_DAN_PLUGIN_DIR . '/admin/boot.php');

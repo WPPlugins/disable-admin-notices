@@ -99,11 +99,13 @@
 				.wbcr-clearfy-hide-notice-link {
 					display: block;
 					text-align: right;
-					right: 0;
-					top: 50%;
-					margin-top: 5px;
+					margin: 5px 0 5px 5px;
 					font-weight: bold;
 					color: #F44336;
+				}
+
+				.is-dismissible .wbcr-clearfy-hide-notice-link {
+					margin-right: -30px;
 				}
 
 				.wbcr-clearfy-hide-notice-link:active, .wbcr-clearfy-hide-notice-link:focus {

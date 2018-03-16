@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: clearfy\n"
-"POT-Creation-Date: 2018-01-17 10:28+0300\n"
-"PO-Revision-Date: 2018-01-17 11:23+0300\n"
+"POT-Creation-Date: 2018-01-21 23:48+0300\n"
+"PO-Revision-Date: 2018-01-21 23:55+0300\n"
 "Last-Translator: alex.kovalevv@gmail.com <alex.kovalevv@gmail.com>\n"
 "Language-Team: Alex Kovalev <alex.kovalevv@gmail.com>\n"
 "Language: ru_RU\n"
@@ -30,86 +30,67 @@ msgstr "Не передан notice id."
 msgid "Success"
 msgstr "Успешно"
 
-#: admin/boot.php:23
-msgid "Disable comments on the entire site"
-msgstr "Отключить комментарии на всем сайте"
-
-#: admin/boot.php:29
-msgid "Select post types"
-msgstr "Выбрать тип записи"
-
-#: admin/boot.php:34
-msgid "Replace external links in comments on the JavaScript code"
-msgstr "Заменить внешние ссылки в комментариях на JavaScript код"
-
-#: admin/boot.php:39
-msgid "Replace external links from comment authors on the JavaScript code"
-msgstr "Заменить внешние ссылки от авторов комментариев на код JavaScript"
-
-#: admin/boot.php:44
-msgid "Disable X-Pingback"
-msgstr "Убрать ссылку на X-Pingback и возможность спамить pingback-ами"
-
-#: admin/boot.php:49
-msgid "Remove field \"site\" in comment form"
-msgstr "Удаляет поле \"Сайт\" в форме комментариев"
-
-#: admin/boot.php:61
-msgid "Disable all comments"
-msgstr "Отключить все комментарии"
-
-#: admin/boot.php:73
-msgid "Get ultimate plugin free"
-msgstr "Получите полную версию плагина бесплатно"
-
-#: admin/pages/notices.php:24 admin/pages/notices.php:92
+#: admin/boot.php:37 admin/options.php:27 admin/pages/notices.php:24
 msgid "Hide admin notices"
 msgstr "Скрыть уведомления"
 
-#: admin/pages/notices.php:40
-msgid "Comments"
-msgstr "Комментарии"
+#: admin/boot.php:43 admin/options.php:67
+msgid "Enable hidden notices in adminbar"
+msgstr "Включить уведомления в админбаре"
 
-#: admin/pages/notices.php:41
-msgid "General"
-msgstr "Основные"
+#: admin/boot.php:48
+msgid "Hidden notices"
+msgstr "Скрытые уведомления"
 
-#: admin/pages/notices.php:56
-msgid "Hidden notices are successfully reset, now you can see them again!"
+#: admin/boot.php:58
+msgid "Get ultimate plugin free"
+msgstr "Получите полную версию плагина бесплатно"
+
+#: admin/options.php:19
+msgid "Admin notifications, Update nags"
+msgstr "Уведомления администратора, уведомления об обновлении Wordpress"
+
+#: admin/options.php:19
+msgid ""
+"Do you know the situation, when some plugin offers you to update to premium, "
+"to collect technical data and shows many annoying notices? You are close "
+"these notices every now and again but they newly appears and interfere your "
+"work with WordPress. Even worse, some plugin’s authors delete “close” button "
+"from notices and they shows in your admin panel forever."
 msgstr ""
-"Скрытые уведомления успешно восстановлены, теперь вы можете снова видеть их!"
+"Вам знакома ситуация, когда какой-то плагин просит вас обновиться до премиум-"
+"версии, получить права на сбор данных о вашем сайте и создает много "
+"раздражающих уведомлений? Вы закрываете эти уведомления раз за разом, но они "
+"вновь появляются и мешают вашей работе с WordPress. Хуже того, некоторые "
+"авторы и вовсе удаляют кнопку “закрыть” из уведомлений, и они висят в шапке "
+"вашей панели администратора целую вечность."
 
-#: admin/pages/notices.php:96
+#: admin/options.php:31
 msgid "All notices"
 msgstr "Все уведомления"
 
-#: admin/pages/notices.php:97
+#: admin/options.php:32
 msgid "Hide all notices globally."
 msgstr "Скрыть все уведомления глобально."
 
-#: admin/pages/notices.php:101
+#: admin/options.php:36
 msgid "Only selected"
 msgstr "Только выбранные"
 
-#: admin/pages/notices.php:102
-#, php-format
+#: admin/options.php:37
 msgid ""
 "Hide selected notices only. You will see the link \"Hide notification forever"
-"\" in each notice. Push it and they will not bother you anymore. Push <a "
-"href=\"%s\">reset hidden notices (%d)</a> if you need to show hidden notices "
-"again."
+"\" in each notice. Push it and they will not bother you anymore."
 msgstr ""
 "Скрывать только выбранные уведомления. В каждом уведомлении вы увидите "
 "ссылку \"Скрыть уведомление навсегда\". Нажмите на неё и уведомление будет "
-"скрыто навсегда и перестанет вас беспокоить. Нажмите <a href=\"%s\">сбросить "
-"скрытые уведомления (%d)</a>, если вам нужно восстановить показ скрытых "
-"ранее уведомлений."
+"скрыто навсегда и перестанет вас беспокоить."
 
-#: admin/pages/notices.php:106
+#: admin/options.php:41
 msgid "Don't nide"
 msgstr "Не скрывать"
 
-#: admin/pages/notices.php:107
+#: admin/options.php:42
 msgid ""
 "Do not hide notices and do not show “Hide notification forever” link for "
 "admin."
@@ -117,7 +98,7 @@ msgstr ""
 "Не скрывать уведомления и не показывать ссылку \"Скрыть уведомление навсегда"
 "\" в уведомлениях администратора."
 
-#: admin/pages/notices.php:111
+#: admin/options.php:46
 msgid ""
 "Some plugins shows notifications about premium version, data collecting or "
 "promote their services. Even if you push close button (that sometimes are "
@@ -135,11 +116,7 @@ msgstr ""
 "контролировать эти уведомления. Скройте их все сразу или каждое по "
 "отдельности."
 
-#: admin/pages/notices.php:130
-msgid "Enable hidden notices in adminbar"
-msgstr "Включить уведомления в админбаре"
-
-#: admin/pages/notices.php:132
+#: admin/options.php:69
 msgid ""
 "By default, the plugin hides all notices, which you specified. If you enable "
 "this option, the plugin will collect all hidden notices and show them into "
@@ -150,6 +127,28 @@ msgstr ""
 "включить эту опцию, то плагин будет собирать все скрытые вами уведомления и "
 "выводить в верхней панели администратора. Это не будет вас раздражать, но и "
 "позволит просматривать уведомления, когда вам это удобно."
+
+#: admin/options.php:135
+msgid "Push reset hidden notices if you need to show hidden notices again."
+msgstr "Нажмите кнопку \\\"Сбросить скрытые уведомления\\\""
+
+#: admin/options.php:144
+#, php-format
+msgid "Reset hidden notices (%s)"
+msgstr "Сбросить скрытые уведомления (%s)"
+
+#: admin/options.php:146 admin/pages/notices.php:64
+msgid "Hidden notices are successfully reset, now you can see them again!"
+msgstr ""
+"Скрытые уведомления успешно восстановлены, теперь вы можете снова видеть их!"
+
+#: admin/pages/notices.php:40
+msgid "Notices"
+msgstr "Уведомления"
+
+#: admin/pages/notices.php:41
+msgid "General"
+msgstr "Основные"
 
 #: disable-admin-notices.php:17
 msgid ""
@@ -163,17 +162,56 @@ msgstr ""
 "администратора»!"
 
 #: disable-admin-notices.php:82
-msgid "Webcraftic hide admin notices"
-msgstr "Webcraftic скрыть уведомления администратора"
+msgid "Webcraftic disable admin notices"
+msgstr "Webcraftic отключить уведомления администратора"
 
 #: includes/classes/class.configurate-notices.php:52
 #, php-format
 msgid "Notifications %s"
 msgstr "Уведомления %s"
 
-#: includes/classes/class.configurate-notices.php:215
+#: includes/classes/class.configurate-notices.php:217
 msgid "Hide notification forever"
 msgstr "Скрыть уведомление навсегда"
+
+#~ msgid "Disable comments on the entire site"
+#~ msgstr "Отключить комментарии на всем сайте"
+
+#~ msgid "Select post types"
+#~ msgstr "Выбрать тип записи"
+
+#~ msgid "Replace external links in comments on the JavaScript code"
+#~ msgstr "Заменить внешние ссылки в комментариях на JavaScript код"
+
+#~ msgid "Replace external links from comment authors on the JavaScript code"
+#~ msgstr "Заменить внешние ссылки от авторов комментариев на код JavaScript"
+
+#~ msgid "Disable X-Pingback"
+#~ msgstr "Убрать ссылку на X-Pingback и возможность спамить pingback-ами"
+
+#~ msgid "Remove field \"site\" in comment form"
+#~ msgstr "Удаляет поле \"Сайт\" в форме комментариев"
+
+#~ msgid "Disable all comments"
+#~ msgstr "Отключить все комментарии"
+
+#~ msgid "Comments"
+#~ msgstr "Комментарии"
+
+#~ msgid ""
+#~ "Hide selected notices only. You will see the link \"Hide notification "
+#~ "forever\" in each notice. Push it and they will not bother you anymore. "
+#~ "Push <a href=\"%s\">reset hidden notices (%d)</a> if you need to show "
+#~ "hidden notices again."
+#~ msgstr ""
+#~ "Скрывать только выбранные уведомления. В каждом уведомлении вы увидите "
+#~ "ссылку \"Скрыть уведомление навсегда\". Нажмите на неё и уведомление "
+#~ "будет скрыто навсегда и перестанет вас беспокоить. Нажмите <a href=\"%s"
+#~ "\">сбросить скрытые уведомления (%d)</a>, если вам нужно восстановить "
+#~ "показ скрытых ранее уведомлений."
+
+#~ msgid "Webcraftic hide admin notices"
+#~ msgstr "Webcraftic скрыть уведомления администратора"
 
 #~ msgid "Comments tweaks"
 #~ msgstr "Инструменты комментариев"

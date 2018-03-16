@@ -1,6 +1,6 @@
 <?php
 
-	class FactoryPages322_Page {
+	class FactoryPages324_Page {
 
 		/**
 		 * Current Factory Plugin.
@@ -17,7 +17,7 @@
 		public function __construct($plugin = null)
 		{
 			$this->plugin = $plugin;
-			$this->request = new FactoryPages322_Request();
+			$this->request = new FactoryPages324_Request();
 
 			if( $plugin ) {
 				$this->scripts = $this->plugin->newScriptList();
