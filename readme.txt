@@ -52,8 +52,12 @@ If you want to help with the translation, please contact me through this site or
 3. Notifications panel (optional)
 
 == Changelog ==
+= 1.0.3 =
+* Added a new feature: To restore hidden admin notices individually
+* Fixed: Core bugs
+
 = 1.0.2 =
-* Updated styles for the "Hide notification forever" link
+* Updated styles for the “Hide notification forever” link
 * Compatibility with plugins from webcraftic is updated
 
 = 1.0.0 =

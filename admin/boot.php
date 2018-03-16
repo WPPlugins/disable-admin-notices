@@ -13,8 +13,12 @@
 		require(WBCR_DAN_PLUGIN_DIR . '/admin/pages/notices.php');
 	}
 
-	if( isset($_REQUEST['action']) && $_REQUEST['action'] == 'wbcr_clearfy_hide_notices' ) {
+	if( defined('DOING_AJAX') && DOING_AJAX && isset($_REQUEST['action']) && $_REQUEST['action'] == 'wbcr_dan_hide_notices' ) {
 		require(WBCR_DAN_PLUGIN_DIR . '/admin/ajax/hide-notice.php');
+	}
+
+	if( defined('DOING_AJAX') && DOING_AJAX && isset($_REQUEST['action']) && $_REQUEST['action'] == 'wbcr_dan_restore_notice' ) {
+		require(WBCR_DAN_PLUGIN_DIR . '/admin/ajax/restore-notice.php');
 	}
 
 	function wbcr_dan_rating_widget_url($page_url, $plugin_name)
@@ -41,11 +45,12 @@
 			'title' => __('Enable hidden notices in adminbar', 'disable-admin-notices'),
 			'tags' => array()
 		);
-		$options[] = array(
+
+		/*$options[] = array(
 			'name' => 'hidden_notices',
 			'title' => __('Hidden notices', 'disable-admin-notices'),
 			'tags' => array()
-		);
+		);*/
 
 		return $options;
 	}

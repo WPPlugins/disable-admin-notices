@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: clearfy\n"
-"POT-Creation-Date: 2018-01-21 23:48+0300\n"
-"PO-Revision-Date: 2018-01-21 23:55+0300\n"
+"POT-Creation-Date: 2018-02-05 02:02+0300\n"
+"PO-Revision-Date: 2018-02-05 02:02+0300\n"
 "Last-Translator: alex.kovalevv@gmail.com <alex.kovalevv@gmail.com>\n"
 "Language-Team: Alex Kovalev <alex.kovalevv@gmail.com>\n"
 "Language: ru_RU\n"
@@ -18,31 +18,27 @@ msgstr ""
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: libs\n"
 
-#: admin/ajax/hide-notice.php:16
+#: admin/ajax/hide-notice.php:16 admin/ajax/restore-notice.php:16
 msgid "You don't have enough capability to edit this information."
 msgstr "Вы не имеете разрешения на редактирование этого!"
 
-#: admin/ajax/hide-notice.php:33
+#: admin/ajax/hide-notice.php:33 admin/ajax/restore-notice.php:25
 msgid "Undefinded notice id."
 msgstr "Не передан notice id."
 
-#: admin/ajax/hide-notice.php:47
+#: admin/ajax/hide-notice.php:47 admin/ajax/restore-notice.php:37
 msgid "Success"
 msgstr "Успешно"
 
-#: admin/boot.php:37 admin/options.php:27 admin/pages/notices.php:24
+#: admin/boot.php:39 admin/options.php:27 admin/pages/notices.php:24
 msgid "Hide admin notices"
 msgstr "Скрыть уведомления"
 
-#: admin/boot.php:43 admin/options.php:67
+#: admin/boot.php:45 admin/options.php:67
 msgid "Enable hidden notices in adminbar"
 msgstr "Включить уведомления в админбаре"
 
-#: admin/boot.php:48
-msgid "Hidden notices"
-msgstr "Скрытые уведомления"
-
-#: admin/boot.php:58
+#: admin/boot.php:61
 msgid "Get ultimate plugin free"
 msgstr "Получите полную версию плагина бесплатно"
 
@@ -165,14 +161,21 @@ msgstr ""
 msgid "Webcraftic disable admin notices"
 msgstr "Webcraftic отключить уведомления администратора"
 
-#: includes/classes/class.configurate-notices.php:52
+#: includes/classes/class.configurate-notices.php:73
 #, php-format
 msgid "Notifications %s"
 msgstr "Уведомления %s"
 
-#: includes/classes/class.configurate-notices.php:217
+#: includes/classes/class.configurate-notices.php:82
+msgid "Restore notice"
+msgstr "Восстановить уведомление"
+
+#: includes/classes/class.configurate-notices.php:241
 msgid "Hide notification forever"
 msgstr "Скрыть уведомление навсегда"
+
+#~ msgid "Hidden notices"
+#~ msgstr "Скрытые уведомления"
 
 #~ msgid "Disable comments on the entire site"
 #~ msgstr "Отключить комментарии на всем сайте"

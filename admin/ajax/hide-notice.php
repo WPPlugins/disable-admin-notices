@@ -6,13 +6,13 @@
 	 * @version 1.0
 	 */
 
-	function wbcr_clearfy_ajax_hide_notices()
+	function wbcr_dan_ajax_hide_notices()
 	{
 		global $wbcr_dan_plugin;
 
 		check_ajax_referer($wbcr_dan_plugin->pluginName . '_ajax_hide_notices_nonce', 'security');
 
-		if( !current_user_can('manage_options') ) {
+		if( !current_user_can('update_plugins') ) {
 			echo json_encode(array('error' => __('You don\'t have enough capability to edit this information.', 'disable-admin-notices')));
 			exit;
 		}
@@ -22,11 +22,7 @@
 			: null;
 
 		$notice_html = isset($_POST['notice_html'])
-			? wp_kses($_POST['notice_html'], array(
-				'a' => array(
-					'href' => array()
-				)
-			))
+			? wp_kses($_POST['notice_html'], array())
 			: null;
 
 		if( empty($notice_id) ) {
@@ -48,4 +44,4 @@
 		exit;
 	}
 
-	add_action('wp_ajax_wbcr_clearfy_hide_notices', 'wbcr_clearfy_ajax_hide_notices');
+	add_action('wp_ajax_wbcr_dan_hide_notices', 'wbcr_dan_ajax_hide_notices');

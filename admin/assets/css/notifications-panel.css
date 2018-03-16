@@ -21,7 +21,7 @@
   padding: 0;
 }
 #wp-admin-bar-wbcr-han-notify-panel .ab-sub-wrapper ul.ab-submenu > li {
-  border-left: 4px solid #32373c;
+  border-left: 4px solid #26292b;
   padding: 0;
 }
 #wp-admin-bar-wbcr-han-notify-panel .ab-sub-wrapper ul.ab-submenu > li.wpnc-updated {
@@ -33,11 +33,23 @@
 #wp-admin-bar-wbcr-han-notify-panel .ab-sub-wrapper ul.ab-submenu > li.wpnc-error {
   border-left-color: #dd3d36;
 }
+#wp-admin-bar-wbcr-han-notify-panel .ab-sub-wrapper ul.ab-submenu > li .wbcr-han-panel-restore-notify-line {
+  text-align: right;
+}
+#wp-admin-bar-wbcr-han-notify-panel .ab-sub-wrapper ul.ab-submenu > li .wbcr-han-panel-restore-notify-line a {
+  color: #ffba00 !important;
+  text-decoration: none !important;
+}
+#wp-admin-bar-wbcr-han-notify-panel .ab-sub-wrapper ul.ab-submenu > li .wbcr-han-panel-restore-notify-line a:hover {
+  text-decoration: underline !important;
+  color: #ffc11a !important;
+}
 #wp-admin-bar-wbcr-han-notify-panel .ab-sub-wrapper ul.ab-submenu > li .ab-item {
   height: 100% !important;
   white-space: normal !important;
   padding: .5em 1em;
   border-bottom: 1px solid #4a4f55;
+  color: #949494;
   line-height: .5em;
 }
 #wp-admin-bar-wbcr-han-notify-panel .ab-sub-wrapper ul.ab-submenu > li .ab-item a {
@@ -46,4 +58,8 @@
   margin: 0;
   text-decoration: underline;
   line-height: .5em;
+  color: #949494;
+}
+#wp-admin-bar-wbcr-han-notify-panel .ab-sub-wrapper ul.ab-submenu li:nth-child(2n) {
+  background: #26292b;
 }

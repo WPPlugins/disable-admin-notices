@@ -23,19 +23,41 @@
 						add_action('admin_bar_menu', array($this, 'notificationsPanel'), 999);
 						add_action('admin_enqueue_scripts', array($this, 'notificationsPanelStyles'));
 					}
+
+					add_action('admin_head', array($this, 'printNonce'), 999);
 				}
 			}
 		}
 
+		public function printNotices()
+		{
+			add_action('admin_notices', array($this, 'noticesCollection'));
+		}
+
+		public function printNonce()
+		{
+			?>
+			<!-- Disable admin notices plugin (Clearfy tools) -->
+			<script>
+				var wbcr_dan_ajax_restore_nonce = "<?=wp_create_nonce($this->plugin->pluginName . '_ajax_restore_notice_nonce')?>";
+				var wbcr_dan_ajax_hide_notice_nonce = "<?=wp_create_nonce($this->plugin->pluginName . '_ajax_hide_notices_nonce')?>";
+			</script>
+		<?php
+		}
+
+
 		public function notificationsPanelStyles()
 		{
 			global $wbcr_dan_plugin;
-			wp_enqueue_style('wpcm_admin', WBCR_DAN_PLUGIN_URL . '/admin/assets/css/notifications-panel.css', array(), $wbcr_dan_plugin->version);
+			wp_enqueue_style('wbcr-notification-panel-styles', WBCR_DAN_PLUGIN_URL . '/admin/assets/css/notifications-panel.css', array(), $wbcr_dan_plugin->version);
+			wp_enqueue_script('wbcr-notification-panel-scripts', WBCR_DAN_PLUGIN_URL . '/admin/assets/js/notifications-panel.js', array(), $wbcr_dan_plugin->version);
 		}
 
 		public function notificationsPanel(&$wp_admin_bar)
 		{
-			global $wbcr_dan_plugin;
+			if( !current_user_can('update_plugins') ) {
+				return;
+			}
 
 			$notifications = $this->getOption('hidden_notices');
 
@@ -56,11 +78,14 @@
 			// loop
 			if( !empty($notifications) ) {
 				$i = 0;
-				foreach($notifications as $notification) {
+				foreach($notifications as $notice_id => $message) {
+					$message = $this->getExcerpt(stripslashes($message), 0, 350);
+					$message .= '<div class="wbcr-han-panel-restore-notify-line"><a href="#" data-notice-id="' . esc_attr($notice_id) . '" class="wbcr-han-panel-restore-notify-link">' . __('Restore notice', 'clearfy') . '</a></div>';
+
 					$wp_admin_bar->add_menu(array(
 						'id' => 'wbcr-han-notify-panel-item-' . $i,
 						'parent' => 'wbcr-han-notify-panel',
-						'title' => $notification,
+						'title' => $message,
 						'href' => false,
 						'meta' => array(
 							'class' => ''
@@ -72,11 +97,6 @@
 			}
 		}
 
-		public function printNotices()
-		{
-			add_action('admin_notices', array($this, 'noticesCollection'));
-		}
-
 		public function noticesCollection()
 		{
 			global $wbcr_dan_plugin_all_notices;
@@ -85,18 +105,19 @@
 				return;
 			}
 			?>
+			<!-- Disable admin notices plugin (Clearfy tools) -->
 			<style>
-				.wbcr-clearfy-hide-notices {
+				.wbcr-dan-hide-notices {
 					position: relative;
 					padding: 5px 5px 0;
 					background: #fff;
 				}
 
-				.wbcr-clearfy-hide-notices > div {
+				.wbcr-dan-hide-notices > div {
 					margin: 0 !important;
 				}
 
-				.wbcr-clearfy-hide-notice-link {
+				.wbcr-dan-hide-notice-link {
 					display: block;
 					text-align: right;
 					margin: 5px 0 5px 5px;
@@ -104,47 +125,51 @@
 					color: #F44336;
 				}
 
-				.is-dismissible .wbcr-clearfy-hide-notice-link {
+				.is-dismissible .wbcr-dan-hide-notice-link {
 					margin-right: -30px;
 				}
 
-				.wbcr-clearfy-hide-notice-link:active, .wbcr-clearfy-hide-notice-link:focus {
+				.wbcr-dan-hide-notice-link:active, .wbcr-dan-hide-notice-link:focus {
 					box-shadow: none;
 					outline: none;
 				}
 			</style>
+
+			<!-- Disable admin notices plugin (Clearfy tools) -->
 			<script>
-				var wbcr_clearfy_ajax_nonce = "<?=wp_create_nonce($this->plugin->pluginName . '_ajax_hide_notices_nonce')?>";
-				var wbcr_clearfy_ajax_url = "<?=admin_url('admin-ajax.php')?>";
+				jQuery(document).ready(function($) {
+					$(document).on('click', '.wbcr-dan-hide-notice-link', function() {
+						var self = $(this),
+							noticeID = self.data('notice-id'),
+							noticeHtml = self.closest('.wbcr-dan-hide-notices').clone(),
+							contanierEl = self.closest('.wbcr-dan-hide-notices').parent();
 
-				jQuery(function() {
-					jQuery(document).on('click', '.wbcr-clearfy-hide-notice-link', function() {
-						var self = jQuery(this),
-							noticeID = jQuery(this).data('notice-id'),
-							noticeHtml = jQuery(this).closest('.wbcr-clearfy-hide-notices').clone();
-
-						noticeHtml.find('.wbcr-clearfy-hide-notice-link').remove();
+						noticeHtml.find('.wbcr-dan-hide-notice-link').remove();
 
 						if( !noticeID ) {
 							alert('Undefinded error. Please report the bug to our support forum.');
 						}
 
-						jQuery.ajax(wbcr_clearfy_ajax_url, {
+						contanierEl.hide();
+
+						$.ajax(ajaxurl, {
 							type: 'post',
 							dataType: 'json',
 							data: {
-								action: 'wbcr_clearfy_hide_notices',
-								security: wbcr_clearfy_ajax_nonce,
+								action: 'wbcr_dan_hide_notices',
+								security: wbcr_dan_ajax_hide_notice_nonce,
 								notice_id: noticeID,
 								notice_html: noticeHtml.html()
 							},
 							success: function(data, textStatus, jqXHR) {
 								if( data == 'error' && data.error ) {
 									alert(data.error);
+
+									contanierEl.show();
 									return;
 								}
 
-								self.closest('.wbcr-clearfy-hide-notices').parent().hide();
+								contanierEl.remove();
 							}
 						});
 					});
@@ -192,7 +217,8 @@
 								$uniq_id2 = md5($class_name . ':' . $method_name);
 							}
 						}
-
+						//838339d1a188e17fec838c2df3058603
+						//838339d1a188e17fec838c2df3058603
 						if( !empty($get_hidden_notices) ) {
 
 							$skip_notice = true;
@@ -214,11 +240,11 @@
 							}
 						}
 
-						$hide_link = '<a href="#" data-notice-id="' . $uniq_id1 . '_' . $uniq_id2 . '" class="wbcr-clearfy-hide-notice-link">[' . __('Hide notification forever', 'disable-admin-notices') . ']</a>';
+						$hide_link = '<a href="#" data-notice-id="' . $uniq_id1 . '_' . $uniq_id2 . '" class="wbcr-dan-hide-notice-link">[' . __('Hide notification forever', 'disable-admin-notices') . ']</a>';
 
 						$cont = preg_replace('/<(script|style)([^>]+)?>(.*?)<\/(script|style)>/is', '', $cont);
 						$cont = rtrim(trim($cont));
-						$cont = preg_replace('/^(<div[^>]+>)(.*?)(<\/div>)$/is', '$1<div class="wbcr-clearfy-hide-notices">$2' . $hide_link . '</div>$3', $cont);
+						$cont = preg_replace('/^(<div[^>]+>)(.*?)(<\/div>)$/is', '$1<div class="wbcr-dan-hide-notices">$2' . $hide_link . '</div>$3', $cont);
 
 						if( empty($cont) ) {
 							continue;
@@ -240,5 +266,27 @@
 			if( isset($wp_filter['all_admin_notices']) ) {
 				unset($wp_filter['all_admin_notices']);
 			}
+		}
+
+		/**
+		 * Get excerpt from string
+		 *
+		 * @param String $str String to get an excerpt from
+		 * @param Integer $startPos Position int string to start excerpt from
+		 * @param Integer $maxLength Maximum length the excerpt may be
+		 * @return String excerpt
+		 */
+		function getExcerpt($str, $startPos = 0, $maxLength = 100)
+		{
+			if( strlen($str) > $maxLength ) {
+				$excerpt = substr($str, $startPos, $maxLength - 3);
+				$lastSpace = strrpos($excerpt, ' ');
+				$excerpt = substr($excerpt, 0, $lastSpace);
+				$excerpt .= '...';
+			} else {
+				$excerpt = $str;
+			}
+
+			return $excerpt;
 		}
 	}

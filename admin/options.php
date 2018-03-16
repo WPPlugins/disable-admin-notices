@@ -42,7 +42,7 @@
 					__('Do not hide notices and do not show “Hide notification forever” link for admin.', 'disable-admin-notices')
 				)
 			),
-			'layout' => array('hint-type' => 'icon', 'hint-icon-color' => 'grey'),
+			'layout' => array('hint-type' => 'icon', 'hint-icon-color' => 'green'),
 			'hint' => __('Some plugins shows notifications about premium version, data collecting or promote their services. Even if you push close button (that sometimes are impossible), notices are shows again in some time. This option allows you to control notices. Hide them all or each individually. Some plugins shows notifications about premium version, data collecting or promote their services. Even if you push close button (that sometimes are impossible), notices are shows again in some time. This option allows you to control notices. Hide them all or each individually.', 'disable-admin-notices'),
 			'default' => 'only_selected',
 			'events' => array(
@@ -65,7 +65,7 @@
 			'way' => 'buttons',
 			'name' => 'show_notices_in_adminbar',
 			'title' => __('Enable hidden notices in adminbar', 'disable-admin-notices'),
-			'layout' => array('hint-type' => 'icon', 'hint-icon-color' => 'grey'),
+			'layout' => array('hint-type' => 'icon', 'hint-icon-color' => 'green'),
 			'hint' => __('By default, the plugin hides all notices, which you specified. If you enable this option, the plugin will collect all hidden notices and show them into the top admin toolbar. It will not disturb you but will allow to look notices at your convenience.', 'disable-admin-notices'),
 			'default' => false
 		);
