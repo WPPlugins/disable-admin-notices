@@ -1,73 +1,94 @@
 <?php
-/**
- * The file contains the class of Factory Option Value Provider.
- * 
- * @author Paul Kashtanoff <paul@byonepress.com>
- * @copyright (c) 2013, OnePress Ltd
- * 
- * @package factory-forms 
- * @since 1.0.0
- */
+	/**
+	 * The file contains the class of Factory Option Value Provider.
+	 *
+	 * @author Alex Kovalev <alex.kovalevv@gmail.com>
+	 * @copyright (c) 2018, Webcraftic Ltd
+	 *
+	 * @package factory-forms
+	 * @since 1.0.0
+	 */
+	// Exit if accessed directly
+	if( !defined('ABSPATH') ) {
+		exit;
+	}
 
-/**
- * Factory Options Value Provider
- * 
- * This provide stores form values in the wordpress options.
- * 
- * @since 1.0.0
- */
-class FactoryForms329_OptionsValueProvider implements IFactoryForms329_ValueProvider 
-{
-    /**
-     * Values to save $optionName => $optionValue
-     * 
-     * @since 1.0.0
-     * @var mixed[]
-     */
-    private $values = array();
+	if( !class_exists('Wbcr_FactoryForms400_OptionsValueProvider') ) {
 
-    /**
-     * A prefix that will be added to all option names.
-     * 
-     * @since 1.0.0
-     * @var string 
-     */
-    public $scope;
-    
-    /**
-     * Creates a new instance of an options value provider.
-     */
-    public function __construct( $options = array() ) {
-        $this->scope = ( isset( $options['scope'] ) ) ? $options['scope'] : null;
-    }
-    
-    /**
-     * @since 1.0.0
-     */
-    public function init() {
-        // nothing to do
-    }
+		/**
+		 * Factory Options Value Provider
+		 *
+		 * This provide stores form values in the wordpress options.
+		 *
+		 * @since 1.0.0
+		 */
+		class Wbcr_FactoryForms400_OptionsValueProvider implements Wbcr_IFactoryForms400_ValueProvider {
 
-    /**
-     * @since 1.0.0
-     */
-    public function saveChanges() {
-        // nothing to do
-    }
-    
-    public function getValue($name, $default = null, $multiple = false ) {
-        $name = ( !empty( $this->scope ) ) ? $this->scope . '_' . $name : $name;
-        $value = get_option($name, $default);
-        
-        if ($value === 'true') $value = 1;
-        if ($value === 'false') $value = 0;
-        
-        return $value;
-    }
-    
-    public function setValue($name, $value) {
-        $name = ( !empty( $this->scope ) ) ? $this->scope . '_' . $name : $name;
-        $value = empty( $value ) ? $value : stripslashes ( $value );
-        update_option($name, $value);
-    }
-}
+			/**
+			 * Values to save $optionName => $optionValue
+			 *
+			 * @since 1.0.0
+			 * @var mixed[]
+			 */
+			private $values = array();
+
+			/**
+			 * A prefix that will be added to all option names.
+			 *
+			 * @since 1.0.0
+			 * @var string
+			 */
+			public $scope;
+
+			/**
+			 * Creates a new instance of an options value provider.
+			 */
+			public function __construct(Wbcr_Factory400_Plugin $plugin)
+			{
+				$this->plugin = $plugin;
+			}
+
+			/**
+			 * @since 1.0.0
+			 */
+			public function init()
+			{
+				// nothing to do
+			}
+
+			/**
+			 * @since 1.0.0
+			 */
+			public function saveChanges()
+			{
+				$this->plugin->updateOptions($this->values);
+			}
+
+			public function getValue($name, $default = null, $multiple = false)
+			{
+				$value = $this->plugin->getOption($name, $default);
+
+				if( $value === 'true' || $value === true ) {
+					$value = 1;
+				}
+				if( $value === 'false' || $value === false ) {
+					$value = 0;
+				}
+
+				return $value;
+			}
+
+			/**
+			 * @param string $name
+			 * @param mixed $value
+			 */
+			public function setValue($name, $value)
+			{
+				$value = empty($value)
+					? $value
+					: stripslashes($value);
+
+				$this->values[$name] = $value;
+			}
+		}
+	}

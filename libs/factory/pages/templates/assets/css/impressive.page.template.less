@@ -5,11 +5,19 @@
  */
 
 #WBCR {
-  .wbcr-factory-impressive-page-template-000 {
+
+  .updated, .notice, .error {
+    display: none !important;
+  }
+
+  .wbcr-factory-pages-000-impressive-page-template {
     position: relative;
 
-    .form-group label {
-      font-weight: normal;
+    .form-group {
+      padding: 0 20px;
+      label {
+        font-weight: normal;
+      }
     }
 
     .form-horizontal .control-label {
@@ -34,11 +42,39 @@
     }
 
     .alert {
-      margin: 0px;
-      margin-bottom: 20px;
       font-weight: bold;
-      padding: 10px;
-      margin-top: -15px !important;
+      margin: 0 !important;
+      border: 0;
+      border-radius: 0;
+      padding: 15px;
+
+      & + .wbcr-factory-page-group-header {
+        margin-top: 0 !important;
+      }
+
+      &.alert-warning {
+        background: #fff3d0;
+      }
+
+      &.alert-warning:nth-child(2n+1) {
+        background: #fffde9;
+      }
+
+      &.alert-danger {
+        background: #de716d;
+      }
+
+      &.alert-danger:nth-child(2n+1) {
+        background: #ec8c89;
+      }
+
+      &.alert-success {
+        background: #d0ecc4;
+      }
+
+      &.alert-success:nth-child(2n+1) {
+        background: #e0eadb;
+      }
     }
 
     .hint-warnign-color {
@@ -79,6 +115,23 @@
       }
     }
 
+    .wbcr-factory-page-group-header {
+      background: #efefef;
+      padding: 20px 0 10px 20px;
+      margin: 30px 0;
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1);
+      &:first-child {
+        margin-top: 0;
+      }
+      strong {
+        font-size: 15px;
+      }
+      p {
+        color: #8c8888;
+        font-size: 12px;
+      }
+    }
+
     .wbcr-factory-page {
       //min-height: 500px;
       // padding: 80px 20px 50px 230px;
@@ -98,10 +151,10 @@
         border: 0;
       }
       .nav-tab-active {
-        background: #f7f7f7;
+        background: #efefef;
       }
       .nav-tab:first-child {
-        margin-left: 80px;
+        margin-left: 80px !important;
       }
       .nav-tab:hover {
         background: #f7f7f7;
@@ -124,10 +177,6 @@
       background-color: #32373c;
       color: #fff;
       border-radius: 5px 5px 0 0;
-
-      .updated, .notice {
-        display: none !important;
-      }
 
       .wbcr-factory-header-logo {
         float: left;
@@ -267,9 +316,12 @@
       }
       .wbcr-factory-content {
         background: #f7f7f7;
-        padding: 40px 20px;
+        padding: 0 0 20px 0;
         border: 1px solid #dad8d8;
         box-shadow: -1px 0px 1px rgba(0, 0, 0, 0.1);
+        & > form {
+          padding-top: 0 !important;
+        }
       }
     }
 
@@ -434,7 +486,7 @@
 
 @media screen and (max-width: 950px) {
   #WBCR {
-    .wbcr-factory-impressive-page-template-000 {
+    .wbcr-factory-pages-000-impressive-page-template {
       .wbcr-factory-left-navigation-bar {
         width: 70px;
 

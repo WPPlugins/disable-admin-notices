@@ -6,7 +6,13 @@
 	 * @copyright (c) 2017 Webraftic Ltd
 	 * @version 1.0
 	 */
-	class WbcrHan_ConfigHideNotices extends WbcrFactoryClearfy_Configurate {
+
+	// Exit if accessed directly
+	if( !defined('ABSPATH') ) {
+		exit;
+	}
+
+	class WDN_ConfigHideNotices extends Wbcr_FactoryClearfy200_Configurate {
 
 		public function registerActionsAndFilters()
 		{
@@ -39,8 +45,8 @@
 			?>
 			<!-- Disable admin notices plugin (Clearfy tools) -->
 			<script>
-				var wbcr_dan_ajax_restore_nonce = "<?=wp_create_nonce($this->plugin->pluginName . '_ajax_restore_notice_nonce')?>";
-				var wbcr_dan_ajax_hide_notice_nonce = "<?=wp_create_nonce($this->plugin->pluginName . '_ajax_hide_notices_nonce')?>";
+				var wbcr_dan_ajax_restore_nonce = "<?=wp_create_nonce($this->plugin->getPluginName() . '_ajax_restore_notice_nonce')?>";
+				var wbcr_dan_ajax_hide_notice_nonce = "<?=wp_create_nonce($this->plugin->getPluginName() . '_ajax_hide_notices_nonce')?>";
 			</script>
 		<?php
 		}
@@ -48,14 +54,13 @@
 
 		public function notificationsPanelStyles()
 		{
-			global $wbcr_dan_plugin;
-			wp_enqueue_style('wbcr-notification-panel-styles', WBCR_DAN_PLUGIN_URL . '/admin/assets/css/notifications-panel.css', array(), $wbcr_dan_plugin->version);
-			wp_enqueue_script('wbcr-notification-panel-scripts', WBCR_DAN_PLUGIN_URL . '/admin/assets/js/notifications-panel.js', array(), $wbcr_dan_plugin->version);
+			wp_enqueue_style('wbcr-notification-panel-styles', WDN_PLUGIN_URL . '/admin/assets/css/notifications-panel.css', array(), $this->plugin->getPluginVersion());
+			wp_enqueue_script('wbcr-notification-panel-scripts', WDN_PLUGIN_URL . '/admin/assets/js/notifications-panel.js', array(), $this->plugin->getPluginVersion());
 		}
 
 		public function notificationsPanel(&$wp_admin_bar)
 		{
-			if( !current_user_can('update_plugins') ) {
+			if( !current_user_can('administrator') ) {
 				return;
 			}
 
@@ -191,7 +196,7 @@
 				$get_hidden_notices = $this->getOption('hidden_notices');
 
 				$content = array();
-				foreach($wp_filter['admin_notices']->callbacks as $filters) {
+				foreach((array)$wp_filter['admin_notices']->callbacks as $filters) {
 					foreach($filters as $callback_name => $callback) {
 
 						if( 'usof_hide_admin_notices_start' == $callback_name || 'usof_hide_admin_notices_end' == $callback_name ) {
@@ -199,7 +204,22 @@
 						}
 
 						ob_start();
-						call_user_func_array($callback['function'], array());
+
+						// #CLRF-140 fix bug for php7
+						// when the developers forgot to delete the argument in the function of implementing the notification.
+						$args = array();
+						$accepted_args = isset($callback['accepted_args']) && !empty($callback['accepted_args'])
+							? $callback['accepted_args']
+							: 0;
+
+						if( $accepted_args > 0 ) {
+							for($i = 0; $i < (int)$accepted_args; $i++) {
+								$args[] = null;
+							}
+						}
+						//===========
+
+						call_user_func_array($callback['function'], $args);
 						$cont = ob_get_clean();
 
 						if( empty($cont) ) {

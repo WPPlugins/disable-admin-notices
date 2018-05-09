@@ -21,127 +21,140 @@
 	 *  default      => a default value of the control if the "value" option is not specified
 	 *
 	 * @author Alex Kovalev <alex.kovalevv@gmail.com>
-	 * @copyright (c) 2013, OnePress Ltd
+	 * @copyright (c) 2018, Webcraftic Ltd
 	 *
 	 * @package factory-forms
 	 * @since 1.0.0
 	 */
-	class FactoryForms329_IntegerControl extends FactoryForms329_Control {
 
-		public $type = 'integer';
+	// Exit if accessed directly
+	if( !defined('ABSPATH') ) {
+		exit;
+	}
 
-		/**
-		 * Converting string to integer.
-		 *
-		 * @since 1.0.0
-		 * @return integer
-		 */
-		public function html()
-		{
+	if( !class_exists('Wbcr_FactoryForms400_IntegerControl') ) {
 
-			$name = $this->getNameOnForm();
-			$value = esc_attr($this->getValue());
-			$isActive = $this->getOption('isActive', 1);
-			$unit = esc_attr($this->getOption('units'));
+		class Wbcr_FactoryForms400_IntegerControl extends Wbcr_FactoryForms400_Control {
 
-			$way = $this->getOption('way');
-			if( empty($way) ) {
-				$way = 'text';
-			}
+			public $type = 'integer';
 
-			$hasSlider = false;
+			/**
+			 * Converting string to integer.
+			 *
+			 * @since 1.0.0
+			 * @return integer
+			 */
+			public function html()
+			{
 
-			if( in_array($way, array('slider', 'checkbox-slider')) ) {
-				$range = $this->getOption('range', array(0, 99));
-				$slider_title = $this->getOption('slider-title');
-				$checkbox = $this->getOption('checkbox');
-				$step = $this->getOption('step', 1);
-				$hasSlider = true;
-			}
+				$name = $this->getNameOnForm();
+				$value = esc_attr($this->getValue());
+				$step = 1;
+				$range = $checkbox = array();
+				$is_active = $this->getOption('isActive', 1);
+				$unit = esc_attr($this->getOption('units'));
 
-			$this->addCssClass('factory-way-' . $way);
-			if( $hasSlider ) {
-				$this->addCssClass('factory-has-slider');
-			}
-			?>
+				$way = $this->getOption('way');
 
-			<div <?php $this->attrs() ?>>
-				<?php if( $hasSlider ) { ?>
+				if( empty($way) ) {
+					$way = 'text';
+				}
 
-					<?php if( 'checkbox-slider' == $way ) { ?>
+				$has_slider = false;
 
-						<div>
-							<label for="<?php echo $name; ?>_checker"><?php echo $isActive
-									? $checkbox['off']
-									: $checkbox['on']; ?></label><br>
-							<input type="checkbox" id="<?php echo $name; ?>_checker" class="factory-checkbox" name="<?php echo $name; ?>_checker" <?php echo $isActive
-								? 'checked'
-								: '' ?>></p>
-						</div>
+				if( in_array($way, array('slider', 'checkbox-slider')) ) {
+					$range = $this->getOption('range', array(0, 99));
+					$slider_title = $this->getOption('slider-title');
+					$checkbox = $this->getOption('checkbox');
+					$step = $this->getOption('step', 1);
+					$has_slider = true;
+				}
 
-					<?php } ?>
+				$this->addCssClass('factory-way-' . $way);
 
-					<div
-						data-units="<?php echo $unit ?>"
-						data-range-start="<?php echo $range[0] ?>"
-						data-range-end="<?php echo $range[1] ?>"
-						data-step="<?php echo $step ?>"
-						<?php echo !$isActive
-							? ' style="display:none;"'
-							: '' ?>
-						class="factory-slider-container factory-slider-container-<?php echo $name; ?>">
-						<?php if( !empty($slider_title) ): ?>
-							<label class="factory-title">
-								<?php echo $this->getOption('slider-title'); ?>
-							</label>
-						<?php endif; ?>
+				if( $has_slider ) {
+					$this->addCssClass('factory-has-slider');
+				}
+				?>
 
-						<div class="factory-slider">
-							<div class="factory-bar"></div>
+				<div <?php $this->attrs() ?>>
+					<?php if( $has_slider ) { ?>
+
+						<?php if( 'checkbox-slider' == $way ) { ?>
+
+							<div>
+								<label for="<?php echo $name; ?>_checker"><?php echo $is_active
+										? $checkbox['off']
+										: $checkbox['on']; ?></label><br>
+								<input type="checkbox" id="<?php echo $name; ?>_checker" class="factory-checkbox" name="<?php echo $name; ?>_checker" <?php echo $is_active
+									? 'checked'
+									: '' ?>>
+							</div>
+
+						<?php } ?>
+
+						<div
+							data-units="<?php echo $unit ?>"
+							data-range-start="<?php echo $range[0] ?>"
+							data-range-end="<?php echo $range[1] ?>"
+							data-step="<?php echo $step ?>"
+							<?php echo !$is_active
+								? ' style="display:none;"'
+								: '' ?>
+							class="factory-slider-container factory-slider-container-<?php echo $name; ?>">
+							<?php if( !empty($slider_title) ): ?>
+								<label class="factory-title">
+									<?php echo $this->getOption('slider-title'); ?>
+								</label>
+							<?php endif; ?>
+
+							<div class="factory-slider">
+								<div class="factory-bar"></div>
                     <span class="factory-visible-value">
                         <?php echo $value ?><?php echo $unit ?>
                     </span>
+							</div>
+							<input type="hidden" name="<?php echo $name; ?>" class="factory-result" value="<?php echo $value; ?>"/>
 						</div>
-						<input type="hidden" name="<?php echo $name; ?>" class="factory-result" value="<?php echo $value; ?>"/>
-					</div>
 
-				<?php } else { ?>
+					<?php } else { ?>
 
-					<input type="text" id="<?php echo $name; ?>" name="<?php echo $name; ?>" value="<?php echo $value; ?>" class="factory-input-text"/>
-					<span class="factory-units"><?php echo $unit ?></span>
+						<input type="number" id="<?php echo $name; ?>" name="<?php echo $name; ?>" value="<?php echo $value; ?>" class="factory-input-text"/>
+						<span class="factory-units"><?php echo $unit ?></span>
 
-				<?php } ?>
-			</div><!-- .factory-integer -->
-		<?php
-		}
-
-		/**
-		 * Форматирует значение без единиц измерения
-		 * @param string $values
-		 * @param string $unit
-		 * @return string
-		 */
-		public function valueFormatWithoutUnit($values, $unit)
-		{
-			if( !is_numeric($values) ) {
-				return str_replace($unit, '', $values);
-			} else {
-				return $values;
+					<?php } ?>
+				</div><!-- .factory-integer -->
+			<?php
 			}
-		}
 
-		/**
-		 * Форматирует значение c единицами измерения
-		 * @param string $values
-		 * @param string $unit
-		 * @return string
-		 */
-		public function valueFormatWithUnit($values, $unit)
-		{
-			if( is_numeric($values) ) {
-				return $values . $unit;
-			} else {
-				return $values;
+			/**
+			 * Форматирует значение без единиц измерения
+			 * @param string $values
+			 * @param string $unit
+			 * @return string
+			 */
+			public function valueFormatWithoutUnit($values, $unit)
+			{
+				if( !is_numeric($values) ) {
+					return str_replace($unit, '', $values);
+				} else {
+					return $values;
+				}
+			}
+
+			/**
+			 * Форматирует значение c единицами измерения
+			 * @param string $values
+			 * @param string $unit
+			 * @return string
+			 */
+			public function valueFormatWithUnit($values, $unit)
+			{
+				if( is_numeric($values) ) {
+					return $values . $unit;
+				} else {
+					return $values;
+				}
 			}
 		}
 	}

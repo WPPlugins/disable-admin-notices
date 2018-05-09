@@ -6,6 +6,11 @@
 	 * @version 1.0
 	 */
 
+	// Exit if accessed directly
+	if( !defined('ABSPATH') ) {
+		exit;
+	}
+
 	/**
 	 * @return array
 	 */
@@ -13,12 +18,10 @@
 	{
 		$options = array();
 
-		if( defined('LOADING_DISABLE_ADMIN_NOTICES_AS_ADDON') ) {
-			$options[] = array(
-				'type' => 'html',
-				'html' => '<div class="wbcr-clearfy-group-header">' . '<strong>' . __('Admin notifications, Update nags', 'disable-admin-notices') . '</strong>' . '<p>' . __('Do you know the situation, when some plugin offers you to update to premium, to collect technical data and shows many annoying notices? You are close these notices every now and again but they newly appears and interfere your work with WordPress. Even worse, some plugin’s authors delete “close” button from notices and they shows in your admin panel forever.', 'disable-admin-notices') . '</p>' . '</div>'
-			);
-		}
+		$options[] = array(
+			'type' => 'html',
+			'html' => '<div class="wbcr-factory-page-group-header">' . '<strong>' . __('Admin notifications, Update nags', 'disable-admin-notices') . '</strong>' . '<p>' . __('Do you know the situation, when some plugin offers you to update to premium, to collect technical data and shows many annoying notices? You are close these notices every now and again but they newly appears and interfere your work with WordPress. Even worse, some plugin’s authors delete “close” button from notices and they shows in your admin panel forever.', 'disable-admin-notices') . '</p>' . '</div>'
+		);
 
 		$options[] = array(
 			'type' => 'dropdown',
@@ -84,7 +87,7 @@
 
 	/**
 	 * @param $form
-	 * @param $page FactoryPages324_ImpressiveThemplate
+	 * @param $page FactoryPages400_ImpressiveThemplate
 	 * @return mixed
 	 */
 	function wbcr_dan_additionally_form_options($form, $page)
@@ -105,25 +108,23 @@
 	add_filter('wbcr_clr_additionally_form_options', 'wbcr_dan_additionally_form_options', 10, 2);
 
 	/**
-	 * @param $html_builder FactoryForms329_Html
+	 * @param $html_builder FactoryForms400_Html
 	 */
 	function wbcr_dan_reset_notices_button($html_builder)
 	{
-		global $wbcr_dan_plugin;
-
 		$form_name = $html_builder->getFormName();
 		$reseted = false;
 
 		if( isset($_POST['wbcr_dan_reset_action']) ) {
 			check_admin_referer($form_name, 'wbcr_dan_reset_nonce');
 
-			delete_option($wbcr_dan_plugin->pluginName . '_hidden_notices');
+			WDN_Plugin::app()->deleteOption('hidden_notices');
 
 			$reseted = true;
 		}
 
 		$count_hidden_notices = 0;
-		$hidden_notices = get_option($wbcr_dan_plugin->pluginName . '_hidden_notices');
+		$hidden_notices = WDN_Plugin::app()->getOption('hidden_notices');
 
 		if( !empty($hidden_notices) ) {
 			$count_hidden_notices = sizeof($hidden_notices);

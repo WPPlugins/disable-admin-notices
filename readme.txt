@@ -28,9 +28,9 @@ We used some useful functions from plugins <strong>Clearfy – disable unused fe
 
 We invite you to check out a few other related free plugins that our team has also produced that you may find especially useful:
 
-* [Clearfy – disable unused features](https://wordpress.org/plugins/gonzales/)
-* [WP Asset manager](https://wordpress.org/plugins/gonzales/)
-* [Disable Comments for Any Post Types (Disable XML-RPC, Disable Self Pingbacks, Remove Comments)](https://wordpress.org/plugins/comments-plus/)
+* [Clearfy – WordPress optimization plugin and disable ultimate tweaker](https://wordpress.org/plugins/gonzales/)
+* [Disable updates, Updates manager, Disable automatic updates](https://wordpress.org/plugins/gonzales/)
+* [Disable Comments for Any Post Types (Remove Comments)](https://wordpress.org/plugins/comments-plus/)
 * [Disable updates, Disable automatic updates, Updates manager](https://wordpress.org/plugins/webcraftic-updates-manager/)
 
 == Translations ==
@@ -52,6 +52,14 @@ If you want to help with the translation, please contact me through this site or
 3. Notifications panel (optional)
 
 == Changelog ==
+= 1.0.5 =
+* Fixed: Prefix bug
+
+= 1.0.4 =
+* Fixed: Compatibility with Clearfy plugin
+* ADDED: Plugin options caching to reduce database queries for 90%. Clearfy became lighter and faster.
+* ADDED: Compress and cache the plugin core files, to reduce the load on the admin panel
+
 = 1.0.3 =
 * Added a new feature: To restore hidden admin notices individually
 * Fixed: Core bugs

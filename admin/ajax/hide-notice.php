@@ -6,11 +6,14 @@
 	 * @version 1.0
 	 */
 
+	// Exit if accessed directly
+	if( !defined('ABSPATH') ) {
+		exit;
+	}
+
 	function wbcr_dan_ajax_hide_notices()
 	{
-		global $wbcr_dan_plugin;
-
-		check_ajax_referer($wbcr_dan_plugin->pluginName . '_ajax_hide_notices_nonce', 'security');
+		check_ajax_referer(WDN_Plugin::app()->getPluginName() . '_ajax_hide_notices_nonce', 'security');
 
 		if( !current_user_can('update_plugins') ) {
 			echo json_encode(array('error' => __('You don\'t have enough capability to edit this information.', 'disable-admin-notices')));
@@ -30,7 +33,7 @@
 			exit;
 		}
 
-		$get_hidden_notices = get_option($wbcr_dan_plugin->pluginName . '_hidden_notices');
+		$get_hidden_notices = WDN_Plugin::app()->getOption('hidden_notices');
 
 		if( !is_array($get_hidden_notices) ) {
 			$get_hidden_notices = array();
@@ -38,7 +41,7 @@
 
 		$get_hidden_notices[$notice_id] = rtrim(trim($notice_html));
 
-		update_option($wbcr_dan_plugin->pluginName . '_hidden_notices', $get_hidden_notices);
+		WDN_Plugin::app()->updateOption('hidden_notices', $get_hidden_notices);
 
 		echo json_encode(array('success' => __('Success', 'disable-admin-notices')));
 		exit;

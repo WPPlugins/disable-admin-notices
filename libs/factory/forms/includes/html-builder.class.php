@@ -1,122 +1,137 @@
 <?php
-/**
- * The file contains Html Attribute Builder.
- * 
- * @author Paul Kashtanoff <paul@byonepress.com>
- * @copyright (c) 2013, OnePress Ltd
- * 
- * @package factory-forms 
- * @since 1.0.0
- */
+	/**
+	 * The file contains Html Attribute Builder.
+	 *
+	 * @author Alex Kovalev <alex.kovalevv@gmail.com>
+	 * @copyright (c) 2018, Webcraftic Ltd
+	 *
+	 * @package factory-forms
+	 * @since 1.0.0
+	 */
 
-/**
- * Html Attribute Builder
- * 
- * @since 1.0.0
- */
-class FactoryForms329_HtmlAttributeBuilder {
-    
-    /**
-     * An array to store css classes.
-     * 
-     * @since 1.0.0
-     * @var string[]
-     */
-    protected $cssClasses = array();
-    
-    /**
-     * An array to store html attributes.
-     * 
-     * @since 1.0.0
-     * @var string[]
-     */
-    protected $htmlAttrs = array();
-    
-    /**
-     * An array to store html data.
-     * 
-     * @since 1.0.0
-     * @var string[]
-     */
-    protected $htmlData = array();
-    
-    /**
-     * Adds a new CSS class.
-     * 
-     * @since 1.0.0
-     * @return void
-     */
-    public function addCssClass( $class ) {
-        if (!is_array($class)) {
-            $this->cssClasses[] = $class;
-        } else {
-            $this->cssClasses = array_merge( $this->cssClasses, $class );
-        }
-    }
-    
-    /**
-     * Prints CSS classes.
-     * 
-     * @since 1.0.0
-     * @return void
-     */
-    public function printCssClass() {
-        echo implode(' ', $this->cssClasses);
-    }
-    
-    /**
-     * Adds a new html data item.
-     * 
-     * @since 1.0.0
-     * @param string $dataKey
-     * @param string $dataValue
-     * @return void
-     */
-    public function addHtmlData( $dataKey, $dataValue ) {
-        $this->htmlData[$dataKey] = $dataValue;
-    }
-    
-    /**
-     * Prints html data items.
-     * 
-     * @since 1.0.0
-     * @return void
-     */
-    public function printHtmlData() {
-        foreach($this->htmlData as $key => $value) {
-            echo 'data-' . $key . '="' . $value . '" ';
-        } 
-    }
+	// Exit if accessed directly
+	if( !defined('ABSPATH') ) {
+		exit;
+	}
 
-    /**
-     * Adds a new html attribute.
-     * 
-     * @since 1.0.0
-     * @param type $attrName
-     * @param type $attrValue
-     * @return void
-     */
-    public function addHtmlAttr( $attrName, $attrValue ) {
-        $this->htmlAttrs[$attrName] = $attrValue;
-    }
-    
-    /**
-     * Prints all html attributes, including css classes and data.
-     * 
-     * @since 1.0.0
-     * @return void
-     */
-    public function printAttrs() {
-        $attrs = $this->htmlAttrs;
-        
-        if ( !empty($this->cssClasses) ) $attrs['class'] = implode(' ', $this->cssClasses);
-        
-        foreach( $this->htmlData as $dataKey => $dataValue) {
-            $attrs['data-'.$dataKey] = $dataValue;
-        }
-        
-        foreach($attrs as $key => $value) {
-            echo $key . '="' . $value . '" ';
-        } 
-    }
-}
+	if( !class_exists('Wbcr_FactoryForms400_HtmlAttributeBuilder') ) {
+		/**
+		 * Html Attribute Builder
+		 *
+		 * @since 1.0.0
+		 */
+		class Wbcr_FactoryForms400_HtmlAttributeBuilder {
+
+			/**
+			 * An array to store css classes.
+			 *
+			 * @since 1.0.0
+			 * @var string[]
+			 */
+			protected $css_classes = array();
+
+			/**
+			 * An array to store html attributes.
+			 *
+			 * @since 1.0.0
+			 * @var string[]
+			 */
+			protected $html_attrs = array();
+
+			/**
+			 * An array to store html data.
+			 *
+			 * @since 1.0.0
+			 * @var string[]
+			 */
+			protected $html_data = array();
+
+			/**
+			 * Adds a new CSS class.
+			 *
+			 * @since 1.0.0
+			 * @return void
+			 */
+			public function addCssClass($class)
+			{
+				if( !is_array($class) ) {
+					$this->css_classes[] = $class;
+				} else {
+					$this->css_classes = array_merge($this->css_classes, $class);
+				}
+			}
+
+			/**
+			 * Prints CSS classes.
+			 *
+			 * @since 1.0.0
+			 * @return void
+			 */
+			public function printCssClass()
+			{
+				echo implode(' ', $this->css_classes);
+			}
+
+			/**
+			 * Adds a new html data item.
+			 *
+			 * @since 1.0.0
+			 * @param string $dataKey
+			 * @param string $dataValue
+			 * @return void
+			 */
+			public function addHtmlData($dataKey, $dataValue)
+			{
+				$this->html_data[$dataKey] = $dataValue;
+			}
+
+			/**
+			 * Prints html data items.
+			 *
+			 * @since 1.0.0
+			 * @return void
+			 */
+			public function printHtmlData()
+			{
+				foreach($this->html_data as $key => $value) {
+					echo 'data-' . $key . '="' . $value . '" ';
+				}
+			}
+
+			/**
+			 * Adds a new html attribute.
+			 *
+			 * @since 1.0.0
+			 * @param string $attr_name
+			 * @param string $attr_value
+			 * @return void
+			 */
+			public function addHtmlAttr($attr_name, $attr_value)
+			{
+				$this->html_attrs[$attr_name] = $attr_value;
+			}
+
+			/**
+			 * Prints all html attributes, including css classes and data.
+			 *
+			 * @since 1.0.0
+			 * @return void
+			 */
+			public function printAttrs()
+			{
+				$attrs = $this->html_attrs;
+
+				if( !empty($this->css_classes) ) {
+					$attrs['class'] = implode(' ', $this->css_classes);
+				}
+
+				foreach($this->html_data as $data_key => $data_value) {
+					$attrs['data-' . $data_key] = $data_value;
+				}
+
+				foreach($attrs as $key => $value) {
+					echo $key . '="' . $value . '" ';
+				}
+			}
+		}
+	}

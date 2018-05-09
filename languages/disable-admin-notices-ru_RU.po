@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: clearfy\n"
-"POT-Creation-Date: 2018-02-05 02:02+0300\n"
-"PO-Revision-Date: 2018-02-05 02:02+0300\n"
+"POT-Creation-Date: 2018-03-14 17:34+0300\n"
+"PO-Revision-Date: 2018-03-14 17:34+0300\n"
 "Last-Translator: alex.kovalevv@gmail.com <alex.kovalevv@gmail.com>\n"
 "Language-Team: Alex Kovalev <alex.kovalevv@gmail.com>\n"
 "Language: ru_RU\n"
@@ -18,35 +18,35 @@ msgstr ""
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: libs\n"
 
-#: admin/ajax/hide-notice.php:16 admin/ajax/restore-notice.php:16
+#: admin/ajax/hide-notice.php:19 admin/ajax/restore-notice.php:19
 msgid "You don't have enough capability to edit this information."
 msgstr "Вы не имеете разрешения на редактирование этого!"
 
-#: admin/ajax/hide-notice.php:33 admin/ajax/restore-notice.php:25
+#: admin/ajax/hide-notice.php:32 admin/ajax/restore-notice.php:28
 msgid "Undefinded notice id."
 msgstr "Не передан notice id."
 
-#: admin/ajax/hide-notice.php:47 admin/ajax/restore-notice.php:37
+#: admin/ajax/hide-notice.php:46 admin/ajax/restore-notice.php:40
 msgid "Success"
 msgstr "Успешно"
 
-#: admin/boot.php:39 admin/options.php:27 admin/pages/notices.php:24
+#: admin/boot.php:29 admin/options.php:32 admin/pages/notices.php:33
 msgid "Hide admin notices"
 msgstr "Скрыть уведомления"
 
-#: admin/boot.php:45 admin/options.php:67
+#: admin/boot.php:35 admin/options.php:72
 msgid "Enable hidden notices in adminbar"
 msgstr "Включить уведомления в админбаре"
 
-#: admin/boot.php:61
+#: admin/boot.php:51
 msgid "Get ultimate plugin free"
 msgstr "Получите полную версию плагина бесплатно"
 
-#: admin/options.php:19
+#: admin/options.php:24
 msgid "Admin notifications, Update nags"
 msgstr "Уведомления администратора, уведомления об обновлении Wordpress"
 
-#: admin/options.php:19
+#: admin/options.php:24
 msgid ""
 "Do you know the situation, when some plugin offers you to update to premium, "
 "to collect technical data and shows many annoying notices? You are close "
@@ -61,19 +61,19 @@ msgstr ""
 "авторы и вовсе удаляют кнопку “закрыть” из уведомлений, и они висят в шапке "
 "вашей панели администратора целую вечность."
 
-#: admin/options.php:31
+#: admin/options.php:36
 msgid "All notices"
 msgstr "Все уведомления"
 
-#: admin/options.php:32
+#: admin/options.php:37
 msgid "Hide all notices globally."
 msgstr "Скрыть все уведомления глобально."
 
-#: admin/options.php:36
+#: admin/options.php:41
 msgid "Only selected"
 msgstr "Только выбранные"
 
-#: admin/options.php:37
+#: admin/options.php:42
 msgid ""
 "Hide selected notices only. You will see the link \"Hide notification forever"
 "\" in each notice. Push it and they will not bother you anymore."
@@ -82,11 +82,11 @@ msgstr ""
 "ссылку \"Скрыть уведомление навсегда\". Нажмите на неё и уведомление будет "
 "скрыто навсегда и перестанет вас беспокоить."
 
-#: admin/options.php:41
+#: admin/options.php:46
 msgid "Don't nide"
 msgstr "Не скрывать"
 
-#: admin/options.php:42
+#: admin/options.php:47
 msgid ""
 "Do not hide notices and do not show “Hide notification forever” link for "
 "admin."
@@ -94,7 +94,7 @@ msgstr ""
 "Не скрывать уведомления и не показывать ссылку \"Скрыть уведомление навсегда"
 "\" в уведомлениях администратора."
 
-#: admin/options.php:46
+#: admin/options.php:51
 msgid ""
 "Some plugins shows notifications about premium version, data collecting or "
 "promote their services. Even if you push close button (that sometimes are "
@@ -112,7 +112,7 @@ msgstr ""
 "контролировать эти уведомления. Скройте их все сразу или каждое по "
 "отдельности."
 
-#: admin/options.php:69
+#: admin/options.php:74
 msgid ""
 "By default, the plugin hides all notices, which you specified. If you enable "
 "this option, the plugin will collect all hidden notices and show them into "
@@ -124,29 +124,29 @@ msgstr ""
 "выводить в верхней панели администратора. Это не будет вас раздражать, но и "
 "позволит просматривать уведомления, когда вам это удобно."
 
-#: admin/options.php:135
+#: admin/options.php:138
 msgid "Push reset hidden notices if you need to show hidden notices again."
 msgstr "Нажмите кнопку \\\"Сбросить скрытые уведомления\\\""
 
-#: admin/options.php:144
+#: admin/options.php:147
 #, php-format
 msgid "Reset hidden notices (%s)"
 msgstr "Сбросить скрытые уведомления (%s)"
 
-#: admin/options.php:146 admin/pages/notices.php:64
+#: admin/options.php:149 admin/pages/notices.php:67
 msgid "Hidden notices are successfully reset, now you can see them again!"
 msgstr ""
 "Скрытые уведомления успешно восстановлены, теперь вы можете снова видеть их!"
 
-#: admin/pages/notices.php:40
+#: admin/pages/notices.php:49
 msgid "Notices"
 msgstr "Уведомления"
 
-#: admin/pages/notices.php:41
+#: admin/pages/notices.php:50
 msgid "General"
 msgstr "Основные"
 
-#: disable-admin-notices.php:17
+#: disable-admin-notices.php:22
 msgid ""
 "We found that you have the \"Clearfy - disable unused features\" plugin "
 "installed, this plugin already has disable comments functions, so you can "
@@ -157,20 +157,20 @@ msgstr ""
 "комментариев, поэтому вы можете отключить плагин «Скрыть уведомления "
 "администратора»!"
 
-#: disable-admin-notices.php:82
+#: disable-admin-notices.php:79
 msgid "Webcraftic disable admin notices"
 msgstr "Webcraftic отключить уведомления администратора"
 
-#: includes/classes/class.configurate-notices.php:73
+#: includes/classes/class.configurate-notices.php:79
 #, php-format
 msgid "Notifications %s"
 msgstr "Уведомления %s"
 
-#: includes/classes/class.configurate-notices.php:82
+#: includes/classes/class.configurate-notices.php:88
 msgid "Restore notice"
 msgstr "Восстановить уведомление"
 
-#: includes/classes/class.configurate-notices.php:241
+#: includes/classes/class.configurate-notices.php:263
 msgid "Hide notification forever"
 msgstr "Скрыть уведомление навсегда"
 

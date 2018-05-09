@@ -6,24 +6,14 @@
 	 * @version 1.0
 	 */
 
-	require(WBCR_DAN_PLUGIN_DIR . '/admin/options.php');
-
-	if( !defined('LOADING_DISABLE_ADMIN_NOTICES_AS_ADDON') ) {
-		require(WBCR_DAN_PLUGIN_DIR . '/admin/pages/more-features.php');
-		require(WBCR_DAN_PLUGIN_DIR . '/admin/pages/notices.php');
-	}
-
-	if( defined('DOING_AJAX') && DOING_AJAX && isset($_REQUEST['action']) && $_REQUEST['action'] == 'wbcr_dan_hide_notices' ) {
-		require(WBCR_DAN_PLUGIN_DIR . '/admin/ajax/hide-notice.php');
-	}
-
-	if( defined('DOING_AJAX') && DOING_AJAX && isset($_REQUEST['action']) && $_REQUEST['action'] == 'wbcr_dan_restore_notice' ) {
-		require(WBCR_DAN_PLUGIN_DIR . '/admin/ajax/restore-notice.php');
+	// Exit if accessed directly
+	if( !defined('ABSPATH') ) {
+		exit;
 	}
 
 	function wbcr_dan_rating_widget_url($page_url, $plugin_name)
 	{
-		if( $plugin_name == 'wbcr_dan' ) {
+		if( $plugin_name == WDN_Plugin::app()->getPluginName() ) {
 			return 'https://goo.gl/68ucHp';
 		}
 
@@ -57,7 +47,7 @@
 
 	function wbcr_dan_set_plugin_meta($links, $file)
 	{
-		if( $file == WBCR_DAN_PLUGIN_BASE ) {
+		if( $file == WDN_PLUGIN_BASE ) {
 			$links[] = '<a href="https://goo.gl/TcMcS4" style="color: #FF5722;font-weight: bold;" target="_blank">' . __('Get ultimate plugin free', 'disable-admin-notices') . '</a>';
 		}
 

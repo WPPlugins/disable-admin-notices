@@ -5,8 +5,12 @@
 	 *
 	 * @since 1.0.0
 	 */
-	class WbcrHan_MoreFeaturesPage extends FactoryClearfy102_MoreFeaturesPage {
 
+	// Exit if accessed directly
+	if( !defined('ABSPATH') ) {
+		exit;
 	}
 
-	FactoryPages324::register($wbcr_dan_plugin, 'WbcrHan_MoreFeaturesPage');
+	class WDN_MoreFeaturesPage extends Wbcr_FactoryClearfy200_MoreFeaturesPage {
+
+	}

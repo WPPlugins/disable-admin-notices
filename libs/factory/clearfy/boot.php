@@ -2,31 +2,36 @@
 	/**
 	 * Factory clearfy
 	 *
-	 * @author Webcraftic <wordpress.webraftic@gmail.com>
-	 * @copyright (c) 2017 Webcraftic Ltd
+	 * @author Alex Kovalev <alex.kovalevv@gmail.com>
+	 * @copyright (c) 2018, Webcraftic Ltd
 	 *
-	 * @package core
+	 * @package clearfy
 	 * @since 1.0.0
 	 */
 
-	if( defined('FACTORY_CLEARFY_102_LOADED') ) {
+	// Exit if accessed directly
+	if( !defined('ABSPATH') ) {
+		exit;
+	}
+
+	if( defined('FACTORY_CLEARFY_200_LOADED') ) {
 		return;
 	}
-	define('FACTORY_CLEARFY_102_LOADED', true);
+	define('FACTORY_CLEARFY_200_LOADED', true);
 
-	define('FACTORY_CLEARFY_102_DIR', dirname(__FILE__));
-	define('FACTORY_CLEARFY_102_URL', plugins_url(null, __FILE__));
+	define('FACTORY_CLEARFY_200_DIR', dirname(__FILE__));
+	define('FACTORY_CLEARFY_200_URL', plugins_url(null, __FILE__));
 
-	load_plugin_textdomain('factory_clearfy_102', false, dirname(plugin_basename(__FILE__)) . '/langs');
+	load_plugin_textdomain('wbcr_factory_clearfy_200', false, dirname(plugin_basename(__FILE__)) . '/langs');
 
-	require(FACTORY_CLEARFY_102_DIR . '/includes/functions.php');
-	require(FACTORY_CLEARFY_102_DIR . '/includes/class.configurate.php');
+	require(FACTORY_CLEARFY_200_DIR . '/includes/class.helpers.php');
+	require(FACTORY_CLEARFY_200_DIR . '/includes/class.configurate.php');
 
 	// module provides function only for the admin area
 	if( !is_admin() ) {
 		return;
 	}
 
-	if( defined('FACTORY_PAGES_324_LOADED') ) {
-		require(FACTORY_CLEARFY_102_DIR . '/pages/more-features.php');
+	if( defined('FACTORY_PAGES_400_LOADED') ) {
+		require(FACTORY_CLEARFY_200_DIR . '/pages/more-features.php');
 	}

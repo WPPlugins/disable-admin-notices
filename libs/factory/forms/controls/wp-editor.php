@@ -10,74 +10,86 @@
 	 *  tinymce         => an array of options for tinymce
 	 * @link http://codex.wordpress.org/Function_Reference/wp_editor
 	 *
-	 * @author Paul Kashtanoff <paul@byonepress.com>
-	 * @copyright (c) 2013, OnePress Ltd
+	 * @author Alex Kovalev <alex.kovalevv@gmail.com>
+	 * @copyright (c) 2018, Webcraftic Ltd
 	 *
 	 * @package factory-forms
 	 * @since 1.0.0
 	 */
-	class FactoryForms329_WpEditorControl extends FactoryForms329_Control {
 
-		public $type = 'wp-editor';
+	// Exit if accessed directly
+	if( !defined('ABSPATH') ) {
+		exit;
+	}
 
-		/**
-		 * Preparing html attributes and options for tinymce.
-		 *
-		 * @since 1.0.0
-		 * @return void
-		 */
-		protected function beforeHtml()
-		{
+	if( !class_exists('Wbcr_FactoryForms400_WpEditorControl') ) {
 
-			if( empty($this->options['tinymce']) ) {
-				$this->options['tinymce'] = array();
+		class Wbcr_FactoryForms400_WpEditorControl extends Wbcr_FactoryForms400_Control {
+
+			public $type = 'wp-editor';
+
+			/**
+			 * Preparing html attributes and options for tinymce.
+			 *
+			 * @since 1.0.0
+			 * @return void
+			 */
+			protected function beforeHtml()
+			{
+
+				if( empty($this->options['tinymce']) ) {
+					$this->options['tinymce'] = array();
+				}
+
+				if( !isset($this->options['tinymce']['content_css']) ) {
+					$this->options['tinymce']['content_css'] = FACTORY_FORMS_400_URL . '/assets/css/editor.css';
+				}
 			}
 
-			if( !isset($this->options['tinymce']['content_css']) ) {
-				$this->options['tinymce']['content_css'] = FACTORY_FORMS_329_URL . '/assets/css/editor.css';
-			}
-		}
+			/**
+			 * Shows the html markup of the control.
+			 *
+			 * @since 1.0.0
+			 * @return void
+			 */
+			public function html()
+			{
+				$name_on_form = $this->getNameOnForm();
 
-		/**
-		 * Shows the html markup of the control.
-		 *
-		 * @since 1.0.0
-		 * @return void
-		 */
-		public function html()
-		{
-			$nameOnForm = $this->getNameOnForm();
+				$value = $this->getValue();
 
-			$value = $this->getValue();
-
-			?>
-			<div class='factory-form-wp-editor'>
-				<?php wp_editor($value, $nameOnForm, array(
-					'textarea_name' => $nameOnForm,
-					'wpautop' => false,
-					'teeny' => true,
-					'tinymce' => $this->getOption('tinymce', array())
-				)); ?>
-			</div>
-		<?php
-		}
-
-		/**
-		 * Returns a submit value of the control by a given name.
-		 *
-		 * @since 1.0.0
-		 * @return mixed
-		 */
-		public function getSubmitValue($name, $subName)
-		{
-			$nameOnForm = $this->getNameOnForm($name);
-			$value = isset($_POST[$nameOnForm])
-				? $_POST[$nameOnForm]
-				: null;
-			if( is_array($value) ) {
-				$value = implode(',', $value);
+				?>
+				<div class='factory-form-wp-editor'>
+					<?php wp_editor($value, $name_on_form, array(
+						'textarea_name' => $name_on_form,
+						'wpautop' => false,
+						'teeny' => true,
+						'tinymce' => $this->getOption('tinymce', array())
+					)); ?>
+				</div>
+			<?php
 			}
 
-			return wp_kses_post($value);
+			/**
+			 * Returns a submit value of the control by a given name.
+			 *
+			 * @since 1.0.0
+			 * @return mixed
+			 */
+			public function getSubmitValue($name, $subName)
+			{
+				$name_on_form = $this->getNameOnForm($name);
+
+				$value = isset($_POST[$name_on_form])
+					? $_POST[$name_on_form]
+					: null;
+
+				if( is_array($value) ) {
+					$value = implode(',', $value);
+				}
+
+				return wp_kses_post($value);
+			}
 		}
 	}
+
