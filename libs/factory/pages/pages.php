@@ -14,18 +14,18 @@
 		exit;
 	}
 
-	add_action('admin_menu', 'Wbcr_FactoryPages400::actionAdminMenu');
+	add_action('admin_menu', 'Wbcr_FactoryPages401::actionAdminMenu');
 
-	if( !class_exists('Wbcr_FactoryPages400') ) {
+	if( !class_exists('Wbcr_FactoryPages401') ) {
 		/**
 		 * A base class to manage pages.
 		 *
 		 * @since 1.0.0
 		 */
-		class Wbcr_FactoryPages400 {
+		class Wbcr_FactoryPages401 {
 
 			/**
-			 * @var Wbcr_FactoryPages400_Page[]
+			 * @var Wbcr_FactoryPages401_Page[]
 			 */
 			private static $pages = array();
 			
@@ -73,14 +73,14 @@
 		}
 	}
 
-	if( !function_exists('wbcr_factory_pages_400_get_page_id') ) {
+	if( !function_exists('wbcr_factory_pages_401_get_page_id') ) {
 		/**
 		 *
 		 * @param Wbcr_Factory400_Plugin $plugin
 		 * @param string $page_id
 		 * @return string
 		 */
-		function wbcr_factory_pages_400_get_page_id($plugin, $page_id)
+		function wbcr_factory_pages_401_get_page_id($plugin, $page_id)
 		{
 			return $page_id . '-' . $plugin->getPluginName();
 		}

@@ -14,9 +14,9 @@
 		exit;
 	}
 	
-	if( !class_exists('Wbcr_FactoryPages400_AdminPage') ) {
+	if( !class_exists('Wbcr_FactoryPages401_AdminPage') ) {
 		
-		class Wbcr_FactoryPages400_AdminPage extends Wbcr_FactoryPages400_Page {
+		class Wbcr_FactoryPages401_AdminPage extends Wbcr_FactoryPages401_Page {
 			
 			/**
 			 * Visible page title.
@@ -51,7 +51,7 @@
 			 * @link http://codex.wordpress.org/Function_Reference/add_menu_page
 			 * @var string
 			 */
-			public $menuPosition = null;
+			public $menu_position = null;
 			
 			/**
 			 * Menu type. Set it to add the page to the specified type menu.
@@ -278,7 +278,7 @@
 					add_menu_page($this->page_title, $this->menu_title, $this->capabilitiy, $result_id, array(
 						$this,
 						'show'
-					), null, $this->menuPosition);
+					), null, $this->menu_position);
 					
 					if( !empty($this->menu_sub_title) ) {
 						
@@ -316,10 +316,10 @@
 			 * @param string $action
 			 * @param array $query_args
 			 */
-			protected function redirectToAction($action, $query_args = array())
+			public function redirectToAction($action, $query_args = array())
 			{
 				
-				wp_redirect($this->getActionUrl($action, $query_args));
+				wp_safe_redirect($this->getActionUrl($action, $query_args));
 				exit;
 			}
 			

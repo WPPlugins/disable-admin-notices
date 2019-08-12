@@ -122,7 +122,7 @@
 				
 				do_action('wbcr_factory_400_bootstrap_enqueue_scripts', $hook);
 				do_action('wbcr_factory_400_bootstrap_enqueue_scripts_' . $this->plugin->getPluginName(), $hook);
-				
+
 				$dependencies = array();
 				if( !empty($this->scripts) ) {
 					$dependencies[] = 'jquery';
@@ -151,7 +151,9 @@
 				$color_name = get_user_meta($user_id, 'admin_color', true);
 				
 				if( $color_name !== 'fresh' ) {
-					wp_enqueue_style('wbcr-factory-bootstrap-400-colors', FACTORY_BOOTSTRAP_400_URL . '/assets/flat/css/bootstrap.' . $color_name . '.css');
+					if( file_exists(FACTORY_BOOTSTRAP_400_DIR . '/assets/flat/css/bootstrap.' . $color_name . '.css') ) {
+						wp_enqueue_style('wbcr-factory-bootstrap-400-colors', FACTORY_BOOTSTRAP_400_URL . '/assets/flat/css/bootstrap.' . $color_name . '.css');
+					}
 				}
 				
 				if( $color_name == 'light' ) {

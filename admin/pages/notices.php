@@ -11,13 +11,13 @@
 		exit;
 	}
 
-	class WDN_NoticesPage extends Wbcr_FactoryPages400_ImpressiveThemplate {
+	class WDN_NoticesPage extends Wbcr_FactoryPages401_ImpressiveThemplate {
 
 		/**
 		 * The id of the page in the admin menu.
 		 *
 		 * Mainly used to navigate between pages.
-		 * @see FactoryPages400_AdminPage
+		 * @see FactoryPages401_AdminPage
 		 *
 		 * @since 1.0.0
 		 * @var string
@@ -73,7 +73,7 @@
 					'wbcr_dan_code' => 'interal_error'
 				),
 				'type' => 'danger',
-				'message' => __('An error occurred while trying to delete comments. Internal error occured. Please try again later.', 'factory_pages_400')
+				'message' => __('An error occurred while trying to delete comments. Internal error occured. Please try again later.', 'factory_pages_401')
 			);*/
 
 			return $notices;

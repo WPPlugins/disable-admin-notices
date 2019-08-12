@@ -28,10 +28,12 @@ We used some useful functions from plugins <strong>Clearfy – disable unused fe
 
 We invite you to check out a few other related free plugins that our team has also produced that you may find especially useful:
 
-* [Clearfy – WordPress optimization plugin and disable ultimate tweaker](https://wordpress.org/plugins/gonzales/)
+* [Clearfy – WordPress optimization plugin and disable ultimate tweaker](https://wordpress.org/plugins/clearfy/)
 * [Disable updates, Updates manager, Disable automatic updates](https://wordpress.org/plugins/gonzales/)
 * [Disable Comments for Any Post Types (Remove Comments)](https://wordpress.org/plugins/comments-plus/)
+* [Cyrlitera – transliteration of links and file names](https://wordpress.org/plugins/cyrlitera/)
 * [Disable updates, Disable automatic updates, Updates manager](https://wordpress.org/plugins/webcraftic-updates-manager/)
+* [Hide login page, Hide wp admin – stop attack on login page](https://wordpress.org/plugins/hide-login-page//)
 
 == Translations ==
 
@@ -52,9 +54,10 @@ If you want to help with the translation, please contact me through this site or
 3. Notifications panel (optional)
 
 == Changelog ==
+= 1.0.6 =
+* Fixed: compatibility with some plugins and themes
 = 1.0.5 =
 * Fixed: Prefix bug
-
 = 1.0.4 =
 * Fixed: Compatibility with Clearfy plugin
 * ADDED: Plugin options caching to reduce database queries for 90%. Clearfy became lighter and faster.

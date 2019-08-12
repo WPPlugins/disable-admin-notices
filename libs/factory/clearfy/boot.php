@@ -32,6 +32,6 @@
 		return;
 	}
 
-	if( defined('FACTORY_PAGES_400_LOADED') ) {
+	if( defined('FACTORY_PAGES_401_LOADED') ) {
 		require(FACTORY_CLEARFY_200_DIR . '/pages/more-features.php');
 	}

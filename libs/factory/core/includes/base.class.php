@@ -22,9 +22,9 @@
 			protected $prefix;
 			
 			/**
-			 * Экзамеляр класса FactoryPages400_Request, необходим управляет http запросами
+			 * Экзамеляр класса Wbcr_Factory400_Request, необходим управляет http запросами
 			 *
-			 * @var FactoryPages400_Request
+			 * @var Wbcr_Factory400_Request
 			 */
 			public $request;
 			

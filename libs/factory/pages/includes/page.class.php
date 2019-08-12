@@ -14,9 +14,9 @@
 		exit;
 	}
 
-	if( !class_exists('Wbcr_FactoryPages400_Page') ) {
+	if( !class_exists('Wbcr_FactoryPages401_Page') ) {
 
-		class Wbcr_FactoryPages400_Page {
+		class Wbcr_FactoryPages401_Page {
 
 			/**
 			 * Page id used to call.

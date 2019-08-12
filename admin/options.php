@@ -87,7 +87,7 @@
 
 	/**
 	 * @param $form
-	 * @param $page FactoryPages400_ImpressiveThemplate
+	 * @param $page Wbcr_FactoryPages401_ImpressiveThemplate
 	 * @return mixed
 	 */
 	function wbcr_dan_additionally_form_options($form, $page)
@@ -108,7 +108,7 @@
 	add_filter('wbcr_clr_additionally_form_options', 'wbcr_dan_additionally_form_options', 10, 2);
 
 	/**
-	 * @param $html_builder FactoryForms400_Html
+	 * @param $html_builder Wbcr_FactoryForms400_Html
 	 */
 	function wbcr_dan_reset_notices_button($html_builder)
 	{

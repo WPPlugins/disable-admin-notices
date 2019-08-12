@@ -284,7 +284,14 @@
 				unset($wp_filter['admin_notices']);
 			}
 			if( isset($wp_filter['all_admin_notices']) ) {
-				unset($wp_filter['all_admin_notices']);
+				foreach($wp_filter['all_admin_notices']->callbacks as $f_key => $f) {
+					foreach($f as $c_name => $clback) {
+						#Fix for Divi theme
+						if( $c_name != 'et_pb_export_layouts_interface' ) {
+							unset($wp_filter['all_admin_notices']->callbacks[$f_key][$c_name]);
+						}
+					}
+				}
 			}
 		}
 
