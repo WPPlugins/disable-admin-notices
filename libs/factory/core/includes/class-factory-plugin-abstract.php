@@ -1,6 +1,6 @@
 <?php
 // Exit if accessed directly
-if ( ! defined( 'ABSPATH' ) ) {
+if( !defined('ABSPATH') ) {
 	exit;
 }
 
@@ -24,42 +24,42 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @package       factory-core
  *
  */
-abstract class Wbcr_Factory420_Plugin extends Wbcr_Factory420_Base {
+abstract class Wbcr_Factory429_Plugin extends Wbcr_Factory429_Base {
 
 	/**
-	 * Instance class Wbcr_Factory420_Request, required manages http requests
+	 * Instance class Wbcr_Factory429_Request, required manages http requests
 	 *
 	 * @see https://webcraftic.atlassian.net/wiki/spaces/FFD/pages/390561806
-	 * @var Wbcr_Factory420_Request
+	 * @var Wbcr_Factory429_Request
 	 */
 	public $request;
 
 	/**
 	 * @see https://webcraftic.atlassian.net/wiki/spaces/FFD/pages/393936924
-	 * @var \WBCR\Factory_420\Premium\Provider
+	 * @var \WBCR\Factory_429\Premium\Provider
 	 */
 	public $premium;
 
 	/**
 	 * The Bootstrap Manager class
 	 *
-	 * @var Wbcr_FactoryBootstrap421_Manager
+	 * @var Wbcr_FactoryBootstrap430_Manager
 	 */
 	public $bootstrap;
 
 	/**
 	 * The Bootstrap Manager class
 	 *
-	 * @var Wbcr_FactoryForms418_Manager
+	 * @var Wbcr_FactoryForms427_Manager
 	 */
 	public $forms;
 
 	/**
-	 * Простой массив со списком зарегистрированных классов унаследованных от Wbcr_Factory420_Activator.
+	 * Простой массив со списком зарегистрированных классов унаследованных от Wbcr_Factory429_Activator.
 	 * Классы активации используются для упаковки набора функций, которые нужно выполнить во время
 	 * активации плагина.
 	 *
-	 * @var array[] Wbcr_Factory420_Activator
+	 * @var array[] Wbcr_Factory429_Activator
 	 */
 	protected $activator_class = [];
 
@@ -75,36 +75,39 @@ abstract class Wbcr_Factory420_Plugin extends Wbcr_Factory420_Base {
 	 * Ассоциативный массив со списком аддонов плагина. Аддоны плагина являются частью одного проекта,
 	 * но не как отдельный плагин.
 	 *
-	 * @var array[] Wbcr_Factory420_Plugin
+	 * @author Alexander Kovalev <alex.kovalevv@gmail.com>
+	 * @since  4.2.0
+	 * @var array
 	 */
-	private $plugin_addons;
+	private $loaded_plugin_components = [];
 
 	/**
 	 * The Adverts Manager class
 	 *
 	 * @author Alexander Kovalev <alex.kovalevv@gmail.com>
 	 * @since  4.1.9
-	 * @var WBCR\Factory_Adverts_102\Base
+	 * @var WBCR\Factory_Adverts_109\Base
 	 */
 	private $adverts;
 
 	/**
 	 * Инициализирует компоненты фреймворка и плагина.
 	 *
-	 * @since 1.0.0
+	 * @param array $data A set of plugin data.
 	 *
-	 * @param array  $data          A set of plugin data.
-	 *
-	 * @param string $plugin_path   A full path to the main plugin file.
+	 * @param string $plugin_path A full path to the main plugin file.
 	 *
 	 * @throws Exception
+	 * @since 1.0.0
+	 *
 	 */
-	public function __construct( $plugin_path, $data ) {
+	public function __construct($plugin_path, $data)
+	{
 
-		parent::__construct( $plugin_path, $data );
+		parent::__construct($plugin_path, $data);
 
-		$this->request = new Wbcr_Factory420_Request();
-		//$this->route = new Wbcr_Factory420_Route();
+		$this->request = new Wbcr_Factory429_Request();
+		//$this->route = new Wbcr_Factory429_Route();
 
 		// INIT PLUGIN FRAMEWORK MODULES
 		// Framework modules should always be loaded first,
@@ -127,27 +130,29 @@ abstract class Wbcr_Factory420_Plugin extends Wbcr_Factory420_Base {
 
 		// init actions
 		$this->register_plugin_hooks();
-	}
 
-	/* Services region
-	/* -------------------------------------------------------------*/
+		// INIT PLUGIN COMPONENTS
+		$this->init_plugin_components();
+	}
 
 	/**
 	 * Устанавливает класс менеджер, которому плагин будет делегировать подключение ресурсов (картинок,
 	 * скриптов, стилей) фреймворка.
 	 *
-	 * @param Wbcr_FactoryBootstrap421_Manager $bootstrap
+	 * @param Wbcr_FactoryBootstrap430_Manager $bootstrap
 	 */
-	public function setBootstap( Wbcr_FactoryBootstrap421_Manager $bootstrap ) {
+	public function setBootstap(Wbcr_FactoryBootstrap430_Manager $bootstrap)
+	{
 		$this->bootstrap = $bootstrap;
 	}
 
 	/**
 	 * Устанавливает класс менеджер, которому будет делегирована работа с html формами фреймворка.
 	 *
-	 * @param Wbcr_FactoryForms418_Manager $forms
+	 * @param Wbcr_FactoryForms427_Manager $forms
 	 */
-	public function setForms( Wbcr_FactoryForms418_Manager $forms ) {
+	public function setForms(Wbcr_FactoryForms427_Manager $forms)
+	{
 		$this->forms = $forms;
 	}
 
@@ -157,9 +162,10 @@ abstract class Wbcr_Factory420_Plugin extends Wbcr_Factory420_Base {
 	 * @author Alexander Kovalev <alex.kovalevv@gmail.com>
 	 * @since  4.1.9
 	 */
-	public function set_adverts_manager( $class_name ) {
-		if ( empty( $this->adverts ) && $this->render_adverts ) {
-			$this->adverts = new $class_name( $this, $this->adverts_settings );
+	public function set_adverts_manager($class_name)
+	{
+		if( empty($this->adverts) && $this->render_adverts ) {
+			$this->adverts = new $class_name($this, $this->adverts_settings);
 		}
 	}
 
@@ -169,14 +175,16 @@ abstract class Wbcr_Factory420_Plugin extends Wbcr_Factory420_Base {
 	 * С помощью этого класса, мы проверяем валидность лицензий и получаем дополнительную информацию
 	 * о лицензии и ее покупателе. Класс используется в премиум менеджере.
 	 *
+	 * @param string $name Имя провайдер
+	 * @param string $class_name Имя класса провайдера
+	 *
 	 * @since  4.1.6 - Добавлен
 	 *
-	 * @param string $name         Имя провайдер
-	 * @param string $class_name   Имя класса провайдера
 	 */
-	public function set_license_provider( $name, $class_name ) {
-		if ( ! isset( WBCR\Factory_420\Premium\Manager::$providers[ $name ] ) ) {
-			WBCR\Factory_420\Premium\Manager::$providers[ $name ] = $class_name;
+	public function set_license_provider($name, $class_name)
+	{
+		if( !isset(WBCR\Factory_429\Premium\Manager::$providers[$name]) ) {
+			WBCR\Factory_429\Premium\Manager::$providers[$name] = $class_name;
 		}
 	}
 
@@ -186,14 +194,16 @@ abstract class Wbcr_Factory420_Plugin extends Wbcr_Factory420_Base {
 	 * С помощью этого класса мы реализиуем доставку и откат обновлений плагина, на сайт пользователя.
 	 * Скачиваение премиум версий происходит по защенному каналу. Класс используется в менеджере обновлений.
 	 *
+	 * @param string $name Имя репозитория
+	 * @param string $class_name Имя класса репозитория
+	 *
 	 * @since  4.1.7 - Добавлен
 	 *
-	 * @param string $name         Имя репозитория
-	 * @param string $class_name   Имя класса репозитория
 	 */
-	public function set_update_repository( $name, $class_name ) {
-		if ( ! isset( WBCR\Factory_420\Updates\Upgrader::$repositories[ $name ] ) ) {
-			WBCR\Factory_420\Updates\Upgrader::$repositories[ $name ] = $class_name;
+	public function set_update_repository($name, $class_name)
+	{
+		if( !isset(WBCR\Factory_429\Updates\Upgrader::$repositories[$name]) ) {
+			WBCR\Factory_429\Updates\Upgrader::$repositories[$name] = $class_name;
 		}
 	}
 
@@ -203,11 +213,12 @@ abstract class Wbcr_Factory420_Plugin extends Wbcr_Factory420_Base {
 	 * Доступен глобально через метод app(), чаще всего используется для создания точек для ротации
 	 * рекламных объявлений.
 	 *
-	 * @author Alexander Kovalev <alex.kovalevv@gmail.com>
+	 * @return \WBCR\Factory_Adverts_109\Base
 	 * @since  1.1
-	 * @return \WBCR\Factory_Adverts_102\Base
+	 * @author Alexander Kovalev <alex.kovalevv@gmail.com>
 	 */
-	public function get_adverts_manager() {
+	public function get_adverts_manager()
+	{
 		return $this->adverts;
 	}
 
@@ -215,29 +226,41 @@ abstract class Wbcr_Factory420_Plugin extends Wbcr_Factory420_Base {
 	 * Устанавливает текстовый домен для плагина. Текстовый домен берется из заголовка входного
 	 * файла плагина.
 	 *
+	 * @since 4.2.5 - Добавлены 2 аргумента $text_domain, $plugin_dir. Теперь protected
 	 * @since 4.0.8 - Добавлен
 	 *
 	 * @see   https://codex.wordpress.org/I18n_for_WordPress_Developers
 	 * @see   https://webcraftic.atlassian.net/wiki/spaces/CNCFC/pages/327828 - документация по входному файлу
 	 */
-	public function set_text_domain() {
-		if ( empty( $this->plugin_text_domain ) ) {
+	protected function set_text_domain($text_domain, $plugin_dir)
+	{
+		if( empty($text_domain) || empty($plugin_dir) ) {
 			return;
 		}
 
-		$locale = apply_filters( 'plugin_locale', is_admin() ? get_user_locale() : get_locale(), $this->plugin_text_domain );
+		$locale = apply_filters('plugin_locale', is_admin() ? get_user_locale() : get_locale(), $text_domain);
 
-		$mofile = $this->plugin_text_domain . '-' . $locale . '.mo';
+		$mofile = $text_domain . '-' . $locale . '.mo';
 
-		if ( ! load_textdomain( $this->plugin_text_domain, $this->paths->absolute . '/languages/' . $mofile ) ) {
-			load_muplugin_textdomain( $this->plugin_text_domain );
+		if( !load_textdomain($text_domain, $plugin_dir . '/languages/' . $mofile) ) {
+			load_muplugin_textdomain($text_domain);
 		}
+	}
+
+	public function newScriptList()
+	{
+		return new Wbcr_Factory429_ScriptList($this);
+	}
+
+	public function newStyleList()
+	{
+		return new Wbcr_Factory429_StyleList($this);
 	}
 
 	/**
 	 * Все страницы плагина создаются через специальную обертку, за которую отвечает модуль
 	 * фреймворка pages. Разработчик создает собственный класс, унаследованный от
-	 * Wbcr_FactoryPages420_AdminPage, а затем регистрирует его через этот метод.
+	 * Wbcr_FactoryPages429_AdminPage, а затем регистрирует его через этот метод.
 	 * Метод выполняет подключение класса страницы и регистрирует его в модуле фреймворка
 	 * pages.
 	 *
@@ -246,33 +269,34 @@ abstract class Wbcr_Factory420_Plugin extends Wbcr_Factory420_Base {
 	 *
 	 * @see https://webcraftic.atlassian.net/wiki/spaces/CNCFC/pages/222887949 - документация по созданию страниц
 	 *
-	 * @param string $class_name   Имя регистрируемого класса страницы. Пример: WCL_Page_Name.
-	 *                             Регистрируемый класс должен быть унаследован от класса Wbcr_FactoryPages420_AdminPage.
-	 * @param string $file_path    Абсолютный путь к файлу с классом страницы.
+	 * @param string $class_name Имя регистрируемого класса страницы. Пример: WCL_Page_Name.
+	 *                             Регистрируемый класс должен быть унаследован от класса Wbcr_FactoryPages429_AdminPage.
+	 * @param string $file_path Абсолютный путь к файлу с классом страницы.
 	 *
 	 * @throws Exception
 	 */
-	public function registerPage( $class_name, $file_path ) {
+	public function registerPage($class_name, $file_path)
+	{
 		// todo: https://webcraftic.atlassian.net/projects/PCS/issues/PCS-88
 		//		if ( $this->isNetworkActive() && ! is_network_admin() ) {
 		//			return;
 		//		}
 
-		if ( ! file_exists( $file_path ) ) {
-			throw new Exception( 'The page file was not found by the path {' . $file_path . '} you set.' );
+		if( !file_exists($file_path) ) {
+			throw new Exception('The page file was not found by the path {' . $file_path . '} you set.');
 		}
 
-		require_once( $file_path );
+		require_once($file_path);
 
-		if ( ! class_exists( $class_name ) ) {
-			throw new Exception( 'A class with this name {' . $class_name . '} does not exist.' );
+		if( !class_exists($class_name) ) {
+			throw new Exception('A class with this name {' . $class_name . '} does not exist.');
 		}
 
-		if ( ! class_exists( 'Wbcr_FactoryPages420' ) ) {
-			throw new Exception( 'The factory_pages_420 module is not included.' );
+		if( !class_exists('Wbcr_FactoryPages429') ) {
+			throw new Exception('The factory_pages_429 module is not included.');
 		}
 
-		Wbcr_FactoryPages420::register( $this, $class_name );
+		Wbcr_FactoryPages429::register($this, $class_name);
 	}
 
 	/**
@@ -281,27 +305,29 @@ abstract class Wbcr_Factory420_Plugin extends Wbcr_Factory420_Base {
 	 * Wbcr_FactoryTypes000_Type, а затем регистрирует его через этот метод. Метод выполняет
 	 * подключение класса с новым типом записи и регистрирует его в модуле фреймворка types.     *
 	 *
-	 * @param string $class_name   Имя регистрируемого класса страницы. Пример: WCL_Type_Name.
+	 * @param string $class_name Имя регистрируемого класса страницы. Пример: WCL_Type_Name.
 	 *                             Регистрируемый класс должен быть унаследован от класса Wbcr_FactoryTypes000_Type.
-	 * @param string $file_path    Абсолютный путь к файлу с классом страницы.
+	 * @param string $file_path Абсолютный путь к файлу с классом страницы.
 	 *
 	 * @throws Exception
 	 * @deprecated 4.1.7 You cannot use it!
 	 */
-	public function registerType( $class_name, $file_path ) {
-		throw new Exception( 'As of factory core module 4.1.7, the "registerType" method is deprecated. You cannot use it!' );
+	public function registerType($class_name, $file_path)
+	{
+		throw new Exception('As of factory core module 4.1.7, the "registerType" method is deprecated. You cannot use it!');
 	}
 
 	/**
 	 * Registers a class to activate the plugin.
 	 *
-	 * @since 1.0.0
-	 *
-	 * @param string $className   class name of the plugin activator.
+	 * @param string $className class name of the plugin activator.
 	 *
 	 * @return void
+	 * @since 1.0.0
+	 *
 	 */
-	public function registerActivation( $className ) {
+	public function registerActivation($className)
+	{
 		$this->activator_class[] = $className;
 	}
 
@@ -311,71 +337,72 @@ abstract class Wbcr_Factory420_Plugin extends Wbcr_Factory420_Base {
 	/**
 	 * It's invoked on plugin activation. Don't excite it directly.
 	 *
-	 * @since 1.0.0
 	 * @return void
+	 * @since 1.0.0
 	 */
-	public function activation_hook() {
+	public function activation_hook()
+	{
 
 		/**
 		 * @since 4.1.1 - change  hook name
 		 */
-		if ( apply_filters( "wbcr/factory_420/cancel_plugin_activation_{$this->plugin_name}", false ) ) {
+		if( apply_filters("wbcr/factory_429/cancel_plugin_activation_{$this->plugin_name}", false) ) {
 			return;
 		}
 
 		/**
-		 * wbcr_factory_420_plugin_activation
+		 * wbcr_factory_429_plugin_activation
 		 *
 		 * @since 4.1.1 - deprecated
 		 */
-		wbcr_factory_420_do_action_deprecated( 'wbcr_factory_420_plugin_activation', [
+		wbcr_factory_429_do_action_deprecated('wbcr_factory_429_plugin_activation', [
 			$this
-		], '4.1.1', "wbcr/factory/plugin_activation" );
+		], '4.1.1', "wbcr/factory/plugin_activation");
 
 		/**
 		 * wbcr/factory/plugin_activation
 		 *
 		 * @since 4.1.2 - deprecated
 		 */
-		wbcr_factory_420_do_action_deprecated( 'wbcr/factory/plugin_activation', [
+		wbcr_factory_429_do_action_deprecated('wbcr/factory/plugin_activation', [
 			$this
-		], '4.1.2', "wbcr/factory/before_plugin_activation" );
+		], '4.1.2', "wbcr/factory/before_plugin_activation");
 
 		/**
 		 * wbcr/factory/before_plugin_activation
 		 *
 		 * @since 4.1.2 - added
 		 */
-		do_action( 'wbcr/factory/before_plugin_activation', $this );
+		do_action('wbcr/factory/before_plugin_activation', $this);
 
 		/**
 		 * # wbcr/factory/plugin_{$this->plugin_name}_activation
 		 *
 		 * @since 4.1.2 - deprecated
 		 */
-		wbcr_factory_420_do_action_deprecated( "wbcr/factory/plugin_{$this->plugin_name}_activation", [
+		wbcr_factory_429_do_action_deprecated("wbcr/factory/plugin_{$this->plugin_name}_activation", [
 			$this
-		], '4.1.2', "wbcr/factory/before_plugin_{$this->plugin_name}_activation" );
+		], '4.1.2', "wbcr/factory/before_plugin_{$this->plugin_name}_activation");
 
 		/**
-		 * wbcr_factory_420_plugin_activation_' . $this->plugin_name
+		 * wbcr_factory_429_plugin_activation_' . $this->plugin_name
 		 *
 		 * @since 4.1.1 - deprecated
 		 */
-		wbcr_factory_420_do_action_deprecated( 'wbcr_factory_420_plugin_activation_' . $this->plugin_name, [
+		wbcr_factory_429_do_action_deprecated('wbcr_factory_429_plugin_activation_' . $this->plugin_name, [
 			$this
-		], '4.1.1', "wbcr/factory/before_plugin_{$this->plugin_name}_activation" );
+		], '4.1.1', "wbcr/factory/before_plugin_{$this->plugin_name}_activation");
 
 		/**
 		 * wbcr/factory/plugin_{$this->plugin_name}_activation
 		 *
 		 * @since 4.1.2 - added
 		 */
-		do_action( "wbcr/factory/plugin_{$this->plugin_name}_activation", $this );
+		do_action("wbcr/factory/plugin_{$this->plugin_name}_activation", $this);
 
-		if ( ! empty( $this->activator_class ) ) {
-			foreach ( (array) $this->activator_class as $activator_class ) {
-				$activator = new $activator_class( $this );
+		if( !empty($this->activator_class) ) {
+			foreach((array)$this->activator_class as $activator_class) {
+				$activator = new $activator_class($this);
 				$activator->activate();
 			}
 		}
@@ -383,80 +410,81 @@ abstract class Wbcr_Factory420_Plugin extends Wbcr_Factory420_Base {
 		/**
 		 * @since 4.1.2 - added
 		 */
-		do_action( 'wbcr/factory/plugin_activated', $this );
+		do_action('wbcr/factory/plugin_activated', $this);
 
 		/**
 		 * @since 4.1.2 - added
 		 */
-		do_action( "wbcr/factory/plugin_{$this->plugin_name}_activated", $this );
+		do_action("wbcr/factory/plugin_{$this->plugin_name}_activated", $this);
 	}
 
 	/**
 	 * It's invoked on plugin deactionvation. Don't excite it directly.
 	 *
-	 * @since 1.0.0
 	 * @return void
+	 * @since 1.0.0
 	 */
-	public function deactivation_hook() {
+	public function deactivation_hook()
+	{
 
 		/**
 		 * @since 4.1.1 - change  hook name
 		 */
-		if ( apply_filters( "wbcr/factory_420/cancel_plugin_deactivation_{$this->plugin_name}", false ) ) {
+		if( apply_filters("wbcr/factory_429/cancel_plugin_deactivation_{$this->plugin_name}", false) ) {
 			return;
 		}
 
 		/**
-		 * wbcr_factory_420_plugin_deactivation
+		 * wbcr_factory_429_plugin_deactivation
 		 *
 		 * @since 4.1.1 - deprecated
 		 */
-		wbcr_factory_420_do_action_deprecated( 'wbcr_factory_420_plugin_deactivation', [
+		wbcr_factory_429_do_action_deprecated('wbcr_factory_429_plugin_deactivation', [
 			$this
-		], '4.1.1', "wbcr/factory/plugin_deactivation" );
+		], '4.1.1', "wbcr/factory/plugin_deactivation");
 
 		/**
 		 * wbcr/factory/plugin_deactivation
 		 *
 		 * @since 4.1.2 - deprecated
 		 */
-		wbcr_factory_420_do_action_deprecated( 'wbcr/factory/plugin_deactivation', [
+		wbcr_factory_429_do_action_deprecated('wbcr/factory/plugin_deactivation', [
 			$this
-		], '4.1.2', "wbcr/factory/before_plugin_deactivation" );
+		], '4.1.2', "wbcr/factory/before_plugin_deactivation");
 
 		/**
 		 * wbcr/factory/plugin_deactivation
 		 *
 		 * @since 4.1.2 - added
 		 */
-		do_action( 'wbcr/factory/plugin_deactivation', $this );
+		do_action('wbcr/factory/plugin_deactivation', $this);
 
 		/**
-		 * wbcr_factory_420_plugin_deactivation_ . $this->plugin_name
+		 * wbcr_factory_429_plugin_deactivation_ . $this->plugin_name
 		 *
 		 * @since 4.1.1 - deprecated
 		 */
-		wbcr_factory_420_do_action_deprecated( 'wbcr_factory_420_plugin_deactivation_' . $this->plugin_name, [
+		wbcr_factory_429_do_action_deprecated('wbcr_factory_429_plugin_deactivation_' . $this->plugin_name, [
 			$this
-		], '4.1.1', "wbcr/factory/before_plugin_{$this->plugin_name}_deactivation" );
+		], '4.1.1', "wbcr/factory/before_plugin_{$this->plugin_name}_deactivation");
 
 		/**
 		 * wbcr/factory/plugin_{$this->plugin_name}_deactivation
 		 *
 		 * @since 4.1.2 - deprecated
 		 */
-		wbcr_factory_420_do_action_deprecated( "wbcr/factory/plugin_{$this->plugin_name}_deactivation", [
+		wbcr_factory_429_do_action_deprecated("wbcr/factory/plugin_{$this->plugin_name}_deactivation", [
 			$this
-		], '4.1.2', "wbcr/factory/before_plugin_{$this->plugin_name}_deactivation" );
+		], '4.1.2', "wbcr/factory/before_plugin_{$this->plugin_name}_deactivation");
 
 		/**
 		 * @since 4.1.2 - added
 		 */
-		do_action( "wbcr/factory/before_plugin_{$this->plugin_name}_deactivation" );
+		do_action("wbcr/factory/before_plugin_{$this->plugin_name}_deactivation");
 
-		if ( ! empty( $this->activator_class ) ) {
-			foreach ( (array) $this->activator_class as $activator_class ) {
-				$activator = new $activator_class( $this );
+		if( !empty($this->activator_class) ) {
+			foreach((array)$this->activator_class as $activator_class) {
+				$activator = new $activator_class($this);
 				$activator->deactivate();
 			}
 		}
@@ -464,12 +492,12 @@ abstract class Wbcr_Factory420_Plugin extends Wbcr_Factory420_Base {
 		/**
 		 * @since 4.1.2 - added
 		 */
-		do_action( 'wbcr/factory/plugin_deactivated', $this );
+		do_action('wbcr/factory/plugin_deactivated', $this);
 
 		/**
 		 * @since 4.1.2 - added
 		 */
-		do_action( "wbcr/factory/plugin_{$this->plugin_name}_deactivated", $this );
+		do_action("wbcr/factory/plugin_{$this->plugin_name}_deactivated", $this);
 	}
 
 	/**
@@ -481,55 +509,78 @@ abstract class Wbcr_Factory420_Plugin extends Wbcr_Factory420_Base {
 	 * @return string|void
 	 * @throws Exception
 	 */
-	public function getPluginPageUrl( $page_id, $args = [] ) {
-		if ( ! class_exists( 'Wbcr_FactoryPages420' ) ) {
-			throw new Exception( 'The factory_pages_420 module is not included.' );
+	public function getPluginPageUrl($page_id, $args = [])
+	{
+		if( !class_exists('Wbcr_FactoryPages429') ) {
+			throw new Exception('The factory_pages_429 module is not included.');
 		}
 
-		if ( ! is_admin() ) {
-			_doing_it_wrong( __METHOD__, __( 'You cannot use this feature on the frontend.' ), '4.0.8' );
+		if( !is_admin() ) {
+			_doing_it_wrong(__METHOD__, __('You cannot use this feature on the frontend.'), '4.0.8');
 
 			return null;
 		}
 
-		return Wbcr_FactoryPages420::getPageUrl( $this, $page_id, $args );
+		return Wbcr_FactoryPages429::getPageUrl($this, $page_id, $args);
 	}
-
 
 	/**
 	 * Загружает аддоны для плагина, как часть проекта, а не как отдельный плагин
+	 *
+	 * @throws \Exception
 	 */
-	protected function loadAddons( $addons ) {
-		if ( empty( $addons ) ) {
+	private function init_plugin_components()
+	{
+
+		$load_plugin_components = $this->get_load_plugin_components();
+
+		if( empty($load_plugin_components) || !is_array($load_plugin_components) ) {
 			return;
 		}
 
-		foreach ( $addons as $addon_name => $addon_path ) {
-			if ( ! isset( $this->plugin_addons[ $addon_name ] ) ) {
+		foreach($load_plugin_components as $component_ID => $component) {
+			if( !isset($this->loaded_plugin_components[$component_ID]) ) {
 
-				// При подключении аддона, мы объявляем константу, что такой аддон уже загружен
-				// $addon_name индентификатор аддона в вверхнем регистре
-				$const_name = strtoupper( 'LOADING_' . str_replace( '-', '_', $addon_name ) . '_AS_ADDON' );
-
-				if ( ! defined( $const_name ) ) {
-					define( $const_name, true );
+				if( !isset($component['autoload']) || !isset($component['plugin_prefix']) ) {
+					throw new Exception(sprintf("Component %s cannot be loaded, you must specify the path to the component autoload file and plugin prefix!", $component_ID));
 				}
 
-				require_once( $addon_path[1] );
+				$prefix = rtrim($component['plugin_prefix'], '_') . '_';
 
-				// Передаем аддону информацию о родительском плагине
-				$plugin_data = $this->getPluginInfo();
+				if( defined($prefix . 'PLUGIN_ACTIVE') ) {
+					continue;
+				}
 
-				// Устанавливаем метку для аддона, которая указывает на то, что это аддон
-				$plugin_data['as_addon'] = true;
+				$autoload_file = trailingslashit($this->get_paths()->absolute) . $component['autoload'];
 
-				// Передаем класс родителя в аддон, для того,
-				// чтобы аддон использовал экземпляр класса родителя, а не создавал свой собственный.
-				$plugin_data['plugin_parent'] = $this;
+				if( !file_exists($autoload_file) ) {
+					throw new Exception(sprintf("Component %s autoload file not found!", $component_ID));
+				}
 
-				// Создаем экземпляр класса аддона и записываем его в список загруженных аддонов
-				if ( class_exists( $addon_path[0] ) ) {
-					$this->plugin_addons[ $addon_name ] = new $addon_path[0]( $this->get_paths()->main_file, $plugin_data );
+				$plugin_var_name = strtolower($prefix . 'plugin');
+				global $$plugin_var_name;
+				$$plugin_var_name = $this;
+
+				require_once($autoload_file);
+
+				if( defined($prefix . 'PLUGIN_ACTIVE') && class_exists($prefix . 'Plugin') ) {
+					$this->loaded_plugin_components[$component_ID] = [
+						'plugin_dir' => constant($prefix . 'PLUGIN_DIR'),
+						'plugin_url' => constant($prefix . 'PLUGIN_URL'),
+						'plugin_base' => constant($prefix . 'PLUGIN_BASE'),
+						'text_domain' => constant($prefix . 'TEXT_DOMAIN'),
+						'plugin_version' => constant($prefix . 'PLUGIN_VERSION')
+					];
+
+					/**
+					 * Оповещает внешние приложения, что компонент плагина был загружен
+					 *
+					 * @param array $load_plugin_components Информация о загруженном компоненте
+					 * @param string $plugin_name Имя плагина
+					 */
+					do_action("wbcr/factory/component_{$component_ID}_loaded", $this->loaded_plugin_components[$component_ID], $this->getPluginName());
+				} else {
+					throw new Exception(sprintf("Сomponent %s does not meet development standards!", $component_ID));
 				}
 			}
 		}
@@ -545,24 +596,25 @@ abstract class Wbcr_Factory420_Plugin extends Wbcr_Factory420_Base {
 	 * @return void
 	 * @throws Exception
 	 */
-	private function init_framework_modules() {
+	private function init_framework_modules()
+	{
 
-		if ( ! empty( $this->load_factory_modules ) ) {
-			foreach ( (array) $this->load_factory_modules as $module ) {
-				$scope = isset( $module[2] ) ? $module[2] : 'all';
+		if( !empty($this->load_factory_modules) ) {
+			foreach((array)$this->load_factory_modules as $module) {
+				$scope = isset($module[2]) ? $module[2] : 'all';
 
-				if ( $scope == 'all' || ( is_admin() && $scope == 'admin' ) || ( ! is_admin() && $scope == 'public' ) ) {
+				if( $scope == 'all' || (is_admin() && $scope == 'admin') || (!is_admin() && $scope == 'public') ) {
 
-					if ( ! file_exists( $this->get_paths()->absolute . '/' . $module[0] . '/boot.php' ) ) {
-						throw new Exception( 'Module ' . $module[1] . ' is not included.' );
+					if( !file_exists($this->get_paths()->absolute . '/' . $module[0] . '/boot.php') ) {
+						throw new Exception('Module ' . $module[1] . ' is not included.');
 					}
 
 					$module_boot_file = $this->get_paths()->absolute . '/' . $module[0] . '/boot.php';
 					require_once $module_boot_file;
 
-					$this->loaded_factory_modules[ $module[1] ] = $module_boot_file;
+					$this->loaded_factory_modules[$module[1]] = $module_boot_file;
 
-					do_action( 'wbcr_' . $module[1] . '_plugin_created', $this );
+					do_action('wbcr_' . $module[1] . '_plugin_created', $this);
 				}
 			}
 		}
@@ -570,12 +622,12 @@ abstract class Wbcr_Factory420_Plugin extends Wbcr_Factory420_Base {
 		/**
 		 * @since 4.1.1 - deprecated
 		 */
-		wbcr_factory_420_do_action_deprecated( 'wbcr_factory_420_core_modules_loaded-' . $this->plugin_name, [], '4.1.1', "wbcr/factory_420/modules_loaded-" . $this->plugin_name );
+		wbcr_factory_429_do_action_deprecated('wbcr_factory_429_core_modules_loaded-' . $this->plugin_name, [], '4.1.1', "wbcr/factory_429/modules_loaded-" . $this->plugin_name);
 
 		/**
 		 * @since 4.1.1 - add
 		 */
-		do_action( 'wbcr/factory_420/modules_loaded-' . $this->plugin_name );
+		do_action('wbcr/factory_429/modules_loaded-' . $this->plugin_name);
 	}
 
 
@@ -584,52 +636,68 @@ abstract class Wbcr_Factory420_Plugin extends Wbcr_Factory420_Base {
 	 *
 	 * @since 1.0.0
 	 */
-	private function register_plugin_hooks() {
+	private function register_plugin_hooks()
+	{
 
-		add_action( 'plugins_loaded', [ $this, 'set_text_domain' ] );
+		add_action('plugins_loaded', function () {
+			$this->set_text_domain($this->plugin_text_domain, $this->paths->absolute);
 
-		if ( is_admin() ) {
-			add_filter( 'wbcr_factory_420_core_admin_allow_multisite', '__return_true' );
+			if( !empty($this->loaded_plugin_components) ) {
+				foreach($this->loaded_plugin_components as $component) {
+					if( empty($component['text_domain']) ) {
+						continue;
+					}
 
-			register_activation_hook( $this->get_paths()->main_file, [ $this, 'activation_hook' ] );
-			register_deactivation_hook( $this->get_paths()->main_file, [ $this, 'deactivation_hook' ] );
+					$this->set_text_domain($component['text_domain'], $component['plugin_dir']);
+				}
+			}
+		});
+
+		if( is_admin() ) {
+			add_filter('wbcr_factory_429_core_admin_allow_multisite', '__return_true');
+
+			register_activation_hook($this->get_paths()->main_file, [$this, 'activation_hook']);
+			register_deactivation_hook($this->get_paths()->main_file, [$this, 'deactivation_hook']);
 		}
 	}
 
 	/**
 	 * Инициализируем миграции плагина
 	 *
-	 * @since 4.1.1
 	 * @return void
 	 * @throws Exception
+	 * @since 4.1.1
 	 */
-	protected function init_plugin_migrations() {
-		new WBCR\Factory_420\Migrations( $this );
+	protected function init_plugin_migrations()
+	{
+		new WBCR\Factory_429\Migrations($this);
 	}
 
 	/**
 	 * Инициализируем уведомления плагина
 	 *
-	 * @since 4.1.1
 	 * @return void
+	 * @since 4.1.1
 	 */
-	protected function init_plugin_notices() {
-		new Wbcr\Factory_420\Notices( $this );
+	protected function init_plugin_notices()
+	{
+		new Wbcr\Factory_429\Notices($this);
 	}
 
 	/**
 	 * Создает нового рабочего для проверки обновлений и апгрейда текущего плагина.
 	 *
-	 * @since 4.1.1
-	 *
 	 * @param array $data
 	 *
 	 * @return void
 	 * @throws Exception
+	 * @since 4.1.1
+	 *
 	 */
-	protected function init_plugin_updates() {
-		if ( $this->has_updates ) {
-			new WBCR\Factory_420\Updates\Upgrader( $this );
+	protected function init_plugin_updates()
+	{
+		if( $this->has_updates ) {
+			new WBCR\Factory_429\Updates\Upgrader($this);
 		}
 	}
 
@@ -640,35 +708,24 @@ abstract class Wbcr_Factory420_Plugin extends Wbcr_Factory420_Base {
 	 * Дополнительно создает рабочего, чтобы совершить апгрейд до премиум версии
 	 * и запустить проверку обновлений для этого модуля.
 	 *
-	 * @since 4.1.1
 	 * @throws Exception
+	 * @since 4.1.1
 	 */
-	protected function init_plugin_premium_features() {
-		if ( ! $this->has_premium || ! $this->license_settings ) {
+	protected function init_plugin_premium_features()
+	{
+		if( !$this->has_premium || !$this->license_settings ) {
 			$this->premium = null;
 
 			return;
 		}
 
 		// Создаем экземляр премиум менеджера, мы сможем к нему обращаться глобально.
-		$this->premium = WBCR\Factory_420\Premium\Manager::instance( $this, $this->license_settings );
+		$this->premium = WBCR\Factory_429\Premium\Manager::instance($this, $this->license_settings);
 
 		// Подключаем премиум апгрейдер
-		if ( isset( $this->license_settings['has_updates'] ) && $this->license_settings['has_updates'] ) {
-			new WBCR\Factory_420\Updates\Premium_Upgrader( $this );
+		if( isset($this->license_settings['has_updates']) && $this->license_settings['has_updates'] ) {
+			new WBCR\Factory_429\Updates\Premium_Upgrader($this);
 		}
-	}
-
-	// ----------------------------------------------------------------------
-	// Public methods
-	// ----------------------------------------------------------------------
-
-	public function newScriptList() {
-		return new Wbcr_Factory420_ScriptList( $this );
-	}
-
-	public function newStyleList() {
-		return new Wbcr_Factory420_StyleList( $this );
 	}
 }
 

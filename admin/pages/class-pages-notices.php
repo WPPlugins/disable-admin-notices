@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class WDN_NoticesPage extends Wbcr_FactoryClearfy212_PageBase {
+class WDN_NoticesPage extends Wbcr_FactoryClearfy221_PageBase {
 
 	/**
 	 * {@inheritDoc}
@@ -52,9 +52,9 @@ class WDN_NoticesPage extends Wbcr_FactoryClearfy212_PageBase {
 
 
 	/**
-	 * @param Wbcr_Factory420_Plugin $plugin
+	 * @param Wbcr_Factory429_Plugin $plugin
 	 */
-	public function __construct( Wbcr_Factory420_Plugin $plugin ) {
+	public function __construct( Wbcr_Factory429_Plugin $plugin ) {
 		$this->menu_title = __( 'Hide admin notices', 'disable-admin-notices' );
 
 		$this->internal                   = false;
@@ -86,7 +86,7 @@ class WDN_NoticesPage extends Wbcr_FactoryClearfy212_PageBase {
 				'wbcr_dan_code' => 'interal_error'
 			),
 			'type' => 'danger',
-			'message' => __('An error occurred while trying to delete comments. Internal error occured. Please try again later.', 'factory_pages_420')
+			'message' => __('An error occurred while trying to delete comments. Internal error occured. Please try again later.', 'factory_pages_429')
 		);*/
 
 		return $notices;

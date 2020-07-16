@@ -27,9 +27,9 @@
 		exit;
 	}
 
-	if( !class_exists('Wbcr_FactoryForms418_RadioColorsControl') ) {
+	if( !class_exists('Wbcr_FactoryForms427_RadioColorsControl') ) {
 
-		class Wbcr_FactoryForms418_RadioColorsControl extends Wbcr_FactoryForms418_Control {
+		class Wbcr_FactoryForms427_RadioColorsControl extends Wbcr_FactoryForms427_Control {
 
 			public $type = 'radio-color';
 

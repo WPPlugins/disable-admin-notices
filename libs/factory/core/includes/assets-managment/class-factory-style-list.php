@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @since 1.0.0
  */
-class Wbcr_Factory420_StyleList extends Wbcr_Factory420_AssetsList {
+class Wbcr_Factory429_StyleList extends Wbcr_Factory429_AssetsList {
 
 	/**
 	 * Adds new items to the collection (default place).
