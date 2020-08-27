@@ -17,66 +17,72 @@
  * @return array callbacks array by link
  */
 function &wdan_get_wp_filter( $key ) {
-	global $wp_version, $wp_filter;
+	global $wp_filter;
 
-	if ( version_compare( $wp_version, '4.7.0', '>=' ) ) {
-		return $wp_filter[ $key ]->callbacks;
-	} else {
-		return $wp_filter[ $key ];
+	$default = [];
+
+	if ( 'admin_notices' === $key && is_multisite() && is_network_admin() ) {
+		$key = 'network_admin_notices';
 	}
+
+	if ( ! isset( $wp_filter[ $key ] ) ) {
+		return $default;
+	}
+
+	return $wp_filter[ $key ]->callbacks;
 }
 
+/**
+ * @param $key
+ *
+ * @return array
+ */
 function wdan_collect_notices( $key ) {
-	if ( 'admin_notices' === $key ) {
-		if ( is_multisite() && is_network_admin() ) {
-			$wp_filter = &wdan_get_wp_filter( 'network_admin_notices' );
-		} else {
-			$wp_filter = &wdan_get_wp_filter( 'admin_notices' );
-		}
-	} else {
-		$wp_filter = &wdan_get_wp_filter( $key );
-	}
+	$wp_filter = &wdan_get_wp_filter( $key );
 
 	$content = [];
-	foreach ( (array) $wp_filter as $filters ) {
-		foreach ( $filters as $callback_name => $callback ) {
 
-			if ( 'usof_hide_admin_notices_start' == $callback_name || 'usof_hide_admin_notices_end' == $callback_name ) {
-				continue;
-			}
+	if ( ! empty( $wp_filter ) ) {
+		foreach ( (array) $wp_filter as $filters ) {
+			foreach ( $filters as $callback_name => $callback ) {
 
-			ob_start();
-
-			// #CLRF-140 fix bug for php7
-			// when the developers forgot to delete the argument in the function of implementing the notification.
-			$args          = [];
-			$accepted_args = isset( $callback['accepted_args'] ) && ! empty( $callback['accepted_args'] ) ? $callback['accepted_args'] : 0;
-
-			if ( $accepted_args > 0 ) {
-				for ( $i = 0; $i < (int) $accepted_args; $i ++ ) {
-					$args[] = null;
+				if ( 'usof_hide_admin_notices_start' == $callback_name || 'usof_hide_admin_notices_end' == $callback_name ) {
+					continue;
 				}
-			}
-			//===========
 
-			call_user_func_array( $callback['function'], $args );
-			$cont = ob_get_clean();
+				ob_start();
 
-			if ( ! empty( $cont ) ) {
-				$salt     = is_multisite() ? get_current_blog_id() : '';
-				$uniq_id1 = md5( $cont . $salt );
-				$uniq_id2 = md5( $callback_name . $salt );
+				// #CLRF-140 fix bug for php7
+				// when the developers forgot to delete the argument in the function of implementing the notification.
+				$args          = [];
+				$accepted_args = isset( $callback['accepted_args'] ) && ! empty( $callback['accepted_args'] ) ? $callback['accepted_args'] : 0;
 
-				if ( is_array( $callback['function'] ) && sizeof( $callback['function'] ) == 2 ) {
-					$class = $callback['function'][0];
-					if ( is_object( $class ) ) {
-						$class_name  = get_class( $class );
-						$method_name = $callback['function'][1];
-						$uniq_id2    = md5( $class_name . ':' . $method_name );
+				if ( $accepted_args > 0 ) {
+					for ( $i = 0; $i < (int) $accepted_args; $i ++ ) {
+						$args[] = null;
 					}
 				}
+				//===========
 
-				$content[ $uniq_id1 . "_" . $uniq_id2 ] = $cont;
+				call_user_func_array( $callback['function'], $args );
+				$cont = ob_get_clean();
+
+				if ( ! empty( $cont ) ) {
+					$salt     = is_multisite() ? get_current_blog_id() : '';
+					$uniq_id1 = md5( $cont . $salt );
+					$uniq_id2 = md5( $callback_name . $salt );
+
+					if ( is_array( $callback['function'] ) && sizeof( $callback['function'] ) == 2 ) {
+						$class = $callback['function'][0];
+						if ( is_object( $class ) ) {
+							$class_name  = get_class( $class );
+							$method_name = $callback['function'][1];
+							$uniq_id2    = md5( $class_name . ':' . $method_name );
+						}
+					}
+
+					$content[ $uniq_id1 . "_" . $uniq_id2 ] = $cont;
+				}
 			}
 		}
 	}
@@ -84,34 +90,33 @@ function wdan_collect_notices( $key ) {
 	return $content;
 }
 
+/**
+ * @param $key
+ * @param array $excluded_classes
+ * @param array $excluded_callback_names
+ */
 function wdan_clear_all_notices( $key, $excluded_classes = [], $excluded_callback_names = [] ) {
-	if ( 'admin_notices' === $key ) {
-		if ( is_multisite() && is_network_admin() ) {
-			$wp_filter = &wdan_get_wp_filter( 'network_admin_notices' );
-		} else {
-			$wp_filter = &wdan_get_wp_filter( 'admin_notices' );
-		}
-	} else {
-		$wp_filter = &wdan_get_wp_filter( $key );
-	}
+	$wp_filter = &wdan_get_wp_filter( $key );
 
-	foreach ( $wp_filter as $f_key => $f ) {
-		foreach ( $f as $c_name => $clback ) {
-			if ( is_array( $clback['function'] ) && sizeof( $clback['function'] ) == 2 ) {
-				$class = $clback['function'][0];
-				if ( is_object( $class ) ) {
-					$class_name = get_class( $class );
+	if ( ! empty( $wp_filter ) ) {
+		foreach ( (array) $wp_filter as $f_key => $f ) {
+			foreach ( $f as $c_name => $clback ) {
+				if ( is_array( $clback['function'] ) && sizeof( $clback['function'] ) == 2 ) {
+					$class = $clback['function'][0];
+					if ( is_object( $class ) ) {
+						$class_name = get_class( $class );
 
-					if ( in_array( $class_name, $excluded_classes ) ) {
-						continue;
+						if ( in_array( $class_name, $excluded_classes ) ) {
+							continue;
+						}
 					}
 				}
-			}
 
-			if ( in_array( $c_name, $excluded_callback_names ) ) {
-				continue;
+				if ( in_array( $c_name, $excluded_callback_names ) ) {
+					continue;
+				}
+				unset( $wp_filter[ $f_key ][ $c_name ] );
 			}
-			unset( $wp_filter[ $f_key ][ $c_name ] );
 		}
 	}
 }

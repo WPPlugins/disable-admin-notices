@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @copyright (c) 2018 Webraftic Ltd
  */
-class WDN_LicensePage extends Wbcr_FactoryClearfy221_LicensePage {
+class WDN_LicensePage extends Wbcr_FactoryClearfy223_LicensePage {
 
 	/**
 	 * {@inheritdoc}
@@ -36,12 +36,12 @@ class WDN_LicensePage extends Wbcr_FactoryClearfy221_LicensePage {
 	/**
 	 * WCL_LicensePage constructor.
 	 *
-	 * @param \Wbcr_Factory429_Plugin $plugin
+	 * @param \Wbcr_Factory431_Plugin $plugin
 	 *
 	 * @author Alexander Kovalev <alex.kovalevv@gmail.com>
 	 *
 	 */
-	public function __construct( Wbcr_Factory429_Plugin $plugin ) {
+	public function __construct( Wbcr_Factory431_Plugin $plugin ) {
 		$this->menu_title                  = __( 'License', 'robin-image-optimizer' );
 		$this->page_menu_short_description = __( 'Product activation', 'robin-image-optimizer' );
 		$this->plan_name                   = __( 'Disable admin notices premium', 'robin-image-optimizer' );

@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @copyright (c) 2019 Webraftic Ltd
  * @version       1.0
  */
-class WDAN_Block_Ad_Redirects extends Wbcr_FactoryClearfy221_PageBase {
+class WDAN_Block_Ad_Redirects extends Wbcr_FactoryClearfy223_PageBase {
 
 	/**
 	 * {@inheritDoc}
@@ -61,11 +61,11 @@ class WDAN_Block_Ad_Redirects extends Wbcr_FactoryClearfy221_PageBase {
 	/**
 	 * Requests assets (js and css) for the page.
 	 *
-	 * @param Wbcr_Factory429_ScriptList $scripts
-	 * @param Wbcr_Factory429_StyleList $styles
+	 * @param Wbcr_Factory431_ScriptList $scripts
+	 * @param Wbcr_Factory431_StyleList $styles
 	 *
 	 * @return void
-	 * @see Wbcr_FactoryPages429_AdminPage
+	 * @see Wbcr_FactoryPages431_AdminPage
 	 *
 	 */
 	public function assets( $scripts, $styles ) {
