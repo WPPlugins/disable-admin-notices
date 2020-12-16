@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @copyright (c) 2019 Webraftic Ltd
  * @version       1.0
  */
-class WDAN_Edit_Admin_Bar extends Wbcr_FactoryClearfy223_PageBase {
+class WDAN_Edit_Admin_Bar extends WDN_Page {
 
 	/**
 	 * {@inheritDoc}
@@ -35,7 +35,7 @@ class WDAN_Edit_Admin_Bar extends Wbcr_FactoryClearfy223_PageBase {
 	 *
 	 * @var string
 	 */
-	public $page_menu_dashicon = 'dashicons-hidden';
+	public $page_menu_dashicon = 'dashicons-menu';
 
 	/**
 	 * {@inheritDoc}
@@ -63,11 +63,11 @@ class WDAN_Edit_Admin_Bar extends Wbcr_FactoryClearfy223_PageBase {
 	/**
 	 * Requests assets (js and css) for the page.
 	 *
-	 * @param Wbcr_Factory431_ScriptList $scripts
-	 * @param Wbcr_Factory431_StyleList $styles
+	 * @param Wbcr_Factory432_ScriptList $scripts
+	 * @param Wbcr_Factory432_StyleList $styles
 	 *
 	 * @return void
-	 * @see Wbcr_FactoryPages431_AdminPage
+	 * @see Wbcr_FactoryPages432_AdminPage
 	 *
 	 */
 	public function assets( $scripts, $styles ) {
