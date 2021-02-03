@@ -29,9 +29,9 @@
 		exit;
 	}
 
-	if( !class_exists('Wbcr_FactoryForms430_TextboxControl') ) {
+	if( !class_exists('Wbcr_FactoryForms436_TextboxControl') ) {
 
-		class Wbcr_FactoryForms430_TextboxControl extends Wbcr_FactoryForms430_Control {
+		class Wbcr_FactoryForms436_TextboxControl extends Wbcr_FactoryForms436_Control {
 
 			public $type = 'textbox';
 

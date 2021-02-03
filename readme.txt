@@ -3,7 +3,7 @@ Tags: notices, notification, notifications, upgrade, nag
 Contributors: webcraftic, alexkovalevv, creativemotion
 Donate link: https://clearfy.pro/disable-admin-notices/
 Requires at least: 4.8
-Tested up to: 5.5
+Tested up to: 5.6
 Requires PHP: 5.6
 Stable tag: trunk
 License: GPLv2
@@ -45,8 +45,16 @@ We invite you to check out a few other related free plugins that our team has al
 
 == Translations ==
 
-* English - default, always included
-* Russian
+<ul>
+<li>English (default), always included</li>
+<li>Spanish (Spain) — big thanks to @fernandot, @nobnob</li>
+<li>Spanish (Venezuela) — big thanks to @yordansoares, @nobnob</li>
+<li>Spanish (Argentina) — big thanks to @damonh</li>
+<li>French (France) — big thanks to @btpub</li>
+<li>Hungarian — big thanks to @naoko01</li>
+</ul>
+<p>We are very need for your help with <a href="https://translate.wordpress.org/projects/wp-plugins/disable-admin-notices/" rel="nofollow ugc">translating the 
+Disable Admin Notices plugin</a> into your native language. We want to make it international and understandable for everyone. Please contact us via email inside the plugin, or create a topic on our <a href="https://wordpress.org/support/plugin/disable-admin-notices">support forum</a> if you can help with the translations. In exchange for your help, we will give you better support and our premium plugins absolutely free!</p>
 
 If you want to help with the translation, please contact me through this site or through the contacts inside the plugin.
 
@@ -62,6 +70,10 @@ If you want to help with the translation, please contact me through this site or
 3. Notifications panel (optional)
 
 == Changelog ==
+= 1.2.4 (16.12.2020)=
+* Added: Subscribe widget
+* Fixed: Minor bugs
+
 = 1.2.3 =
 * Fixed: Compatibility with other plugins
 * Fixed: Appearance of the list of hidden notifications in the adminbar

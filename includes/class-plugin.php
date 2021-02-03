@@ -9,16 +9,16 @@
  */
 
 // Exit if accessed directly
-//use WBCR\Factory_Adverts_112\Base;
+//use WBCR\Factory_Adverts_117\Base;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class WDN_Plugin extends Wbcr_Factory432_Plugin {
+class WDN_Plugin extends Wbcr_Factory439_Plugin {
 
 	/**
-	 * @var Wbcr_Factory432_Plugin
+	 * @var Wbcr_Factory439_Plugin
 	 */
 	private static $app;
 	private $plugin_data;
@@ -44,13 +44,14 @@ class WDN_Plugin extends Wbcr_Factory432_Plugin {
 	}
 
 	/**
-	 * @return Wbcr_Factory432_Plugin
+	 * @return Wbcr_Factory439_Plugin
 	 */
 	public static function app() {
 		return self::$app;
 	}
 
 	private function registerPages() {
+		//self::app()->registerPage( 'WDN_Log_Page', WDN_PLUGIN_DIR . '/admin/pages/class-pages-log.php' );
 		self::app()->registerPage( 'WDN_Settings_Page', WDN_PLUGIN_DIR . '/admin/pages/class-pages-settings.php' );
 
 		if ( ! ( $this->premium->is_activate() && $this->premium->is_install_package() ) ) {
