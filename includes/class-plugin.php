@@ -9,16 +9,16 @@
  */
 
 // Exit if accessed directly
-//use WBCR\Factory_Adverts_117\Base;
+//use WBCR\Factory_Adverts_128\Base;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class WDN_Plugin extends Wbcr_Factory439_Plugin {
+class WDN_Plugin extends Wbcr_Factory450_Plugin {
 
 	/**
-	 * @var Wbcr_Factory439_Plugin
+	 * @var Wbcr_Factory450_Plugin
 	 */
 	private static $app;
 	private $plugin_data;
@@ -44,7 +44,7 @@ class WDN_Plugin extends Wbcr_Factory439_Plugin {
 	}
 
 	/**
-	 * @return Wbcr_Factory439_Plugin
+	 * @return Wbcr_Factory450_Plugin
 	 */
 	public static function app() {
 		return self::$app;

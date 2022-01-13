@@ -20,9 +20,9 @@
 		exit;
 	}
 
-	if( !class_exists('Wbcr_FactoryForms436_HiddenControl') ) {
+	if( !class_exists('Wbcr_FactoryForms447_HiddenControl') ) {
 
-		class Wbcr_FactoryForms436_HiddenControl extends Wbcr_FactoryForms436_Control {
+		class Wbcr_FactoryForms447_HiddenControl extends Wbcr_FactoryForms447_Control {
 
 			public $type = 'hidden';
 

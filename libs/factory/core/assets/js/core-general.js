@@ -8,11 +8,11 @@
 (function($) {
 	'use strict';
 
-	if( !$.wfactory_439 ) {
-		$.wfactory_439 = {};
+	if( !$.wfactory_450 ) {
+		$.wfactory_450 = {};
 	}
 
-	$.wfactory_439.filters = $.wfactory_439.filters || {
+	$.wfactory_450.filters = $.wfactory_450.filters || {
 
 		/**
 		 * A set of registered filters.
@@ -79,20 +79,20 @@
 		}
 	};
 
-	$.wfactory_439.hooks = $.wfactory_439.hooks || {
+	$.wfactory_450.hooks = $.wfactory_450.hooks || {
 
 		/**
 		 * Applies filters to a given input value.
 		 */
 		run: function(filterName, args) {
-			$.wfactory_439.filters.run(filterName, args);
+			$.wfactory_450.filters.run(filterName, args);
 		},
 
 		/**
 		 * Registers a new filter.
 		 */
 		add: function(filterName, callback, priority) {
-			$.wfactory_439.filters.add(filterName, callback, priority);
+			$.wfactory_450.filters.add(filterName, callback, priority);
 		}
 	};
 
