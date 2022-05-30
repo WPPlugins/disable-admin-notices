@@ -19,16 +19,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class WDN_Page extends WBCR\Factory_Templates_106\Pages\PageBase {
+class WDN_Page extends WBCR\Factory_Templates_107\Pages\PageBase {
 
 	/**
 	 * Requests assets (js and css) for the page.
 	 *
-	 * @param Wbcr_Factory453_ScriptList $scripts
-	 * @param Wbcr_Factory453_StyleList $styles
+	 * @param Wbcr_Factory454_ScriptList $scripts
+	 * @param Wbcr_Factory454_StyleList $styles
 	 *
 	 * @return void
-	 * @see Wbcr_FactoryPages452_AdminPage
+	 * @see Wbcr_FactoryPages453_AdminPage
 	 *
 	 */
 	public function assets( $scripts, $styles ) {
