@@ -1,5 +1,5 @@
 <?php
-namespace WBCR\Factory_Templates_107;
+namespace WBCR\Factory_Templates_112;
 
 // Exit if accessed directly
 if( !defined('ABSPATH') ) {

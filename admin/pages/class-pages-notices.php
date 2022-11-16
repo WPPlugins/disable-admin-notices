@@ -59,11 +59,11 @@ class WDAN_Notices extends WDN_Page {
 	/**
 	 * Requests assets (js and css) for the page.
 	 *
-	 * @param Wbcr_Factory454_ScriptList $scripts
-	 * @param Wbcr_Factory454_StyleList $styles
+	 * @param Wbcr_Factory460_ScriptList $scripts
+	 * @param Wbcr_Factory460_StyleList $styles
 	 *
 	 * @return void
-	 * @see Wbcr_FactoryPages453_AdminPage
+	 * @see Wbcr_FactoryPages460_AdminPage
 	 *
 	 */
 	public function assets( $scripts, $styles ) {
