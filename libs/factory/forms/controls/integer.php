@@ -32,9 +32,9 @@
 		exit;
 	}
 
-	if( !class_exists('Wbcr_FactoryForms457_IntegerControl') ) {
+	if( !class_exists('Wbcr_FactoryForms458_IntegerControl') ) {
 
-		class Wbcr_FactoryForms457_IntegerControl extends Wbcr_FactoryForms457_Control {
+		class Wbcr_FactoryForms458_IntegerControl extends Wbcr_FactoryForms458_Control {
 
 			public $type = 'integer';
 

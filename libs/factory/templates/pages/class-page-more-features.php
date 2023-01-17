@@ -63,7 +63,7 @@ class MoreFeatures extends \WBCR\Factory_Templates_112\Impressive {
 	 */
 	public $internal = true;
 
-	public function __construct(\Wbcr_Factory460_Plugin $plugin)
+	public function __construct(\Wbcr_Factory461_Plugin $plugin)
 	{
 		$this->menu_title = __('More features (<b>free</b>)', 'wbcr_factory_templates_112');
 

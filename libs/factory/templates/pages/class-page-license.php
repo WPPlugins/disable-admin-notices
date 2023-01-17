@@ -82,7 +82,7 @@ class License extends PageBase {
 
 	/**
 	 * @since 2.0.7
-	 * @var \WBCR\Factory_460\Premium\Provider
+	 * @var \WBCR\Factory_461\Premium\Provider
 	 */
 	protected $premium;
 
@@ -100,7 +100,7 @@ class License extends PageBase {
 
 	/**
 	 * @since 2.0.7
-	 * @var \WBCR\Factory_460\Premium\Interfaces\License
+	 * @var \WBCR\Factory_461\Premium\Interfaces\License
 	 */
 	protected $premium_license;
 
@@ -109,9 +109,9 @@ class License extends PageBase {
 
 	/**
 	 * {@inheritdoc}
-	 * @param \Wbcr_Factory460_Plugin $plugin
+	 * @param \Wbcr_Factory461_Plugin $plugin
 	 */
-	public function __construct(\Wbcr_Factory460_Plugin $plugin)
+	public function __construct(\Wbcr_Factory461_Plugin $plugin)
 	{
 		$this->plugin = $plugin;
 
@@ -281,7 +281,7 @@ class License extends PageBase {
 	{
 		?>
 		<div id="license-manager"
-		     class="factory-bootstrap-461 onp-page-wrap <?php echo $this->get_license_type() ?>-license-manager-content">
+		     class="factory-bootstrap-462 onp-page-wrap <?php echo $this->get_license_type() ?>-license-manager-content">
 			<div>
 				<h3><?php printf(__('Activate %s', 'wbcr_factory_templates_112'), $this->plan_name) ?></h3>
 				<?php echo $this->get_plan_description() ?>

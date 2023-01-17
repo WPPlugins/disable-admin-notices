@@ -22,9 +22,9 @@
 		exit;
 	}
 
-	if( !class_exists('Wbcr_FactoryForms457_WpEditorControl') ) {
+	if( !class_exists('Wbcr_FactoryForms458_WpEditorControl') ) {
 
-		class Wbcr_FactoryForms457_WpEditorControl extends Wbcr_FactoryForms457_Control {
+		class Wbcr_FactoryForms458_WpEditorControl extends Wbcr_FactoryForms458_Control {
 
 			public $type = 'wp-editor';
 
@@ -42,7 +42,7 @@
 				}
 
 				if( !isset($this->options['tinymce']['content_css']) ) {
-					$this->options['tinymce']['content_css'] = FACTORY_FORMS_457_URL . '/assets/css/editor.css';
+					$this->options['tinymce']['content_css'] = FACTORY_FORMS_458_URL . '/assets/css/editor.css';
 				}
 			}
 

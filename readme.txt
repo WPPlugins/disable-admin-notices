@@ -5,7 +5,7 @@ Donate link: https://clearfy.pro/disable-admin-notices/
 Requires at least: 5.2
 Tested up to: 6.1
 Requires PHP: 7.0
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 License: GPLv2
 
 Disable admin notices plugin gives you the option to hide updates warnings and inline notices in the admin panel.
@@ -65,6 +65,9 @@ If you want to help with the translation, please contact me through this site or
 = 1.3.1 (27.05.2022) =
 * Some Fixes
 * Added: Compatibility with Wordpress 6.1
+
+= 1.3.2 (17.01.2023) =
+* Fixed: Exception error on PHP 8
 
 = 1.3.0 (27.05.2022) =
 * Added: Compatibility with Wordpress 6.0

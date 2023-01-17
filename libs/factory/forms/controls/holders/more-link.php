@@ -14,14 +14,14 @@ if( !defined('ABSPATH') ) {
 	exit;
 }
 
-if( !class_exists('Wbcr_FactoryForms457_MoreLinkHolder') ) {
+if( !class_exists('Wbcr_FactoryForms458_MoreLinkHolder') ) {
 
 	/**
 	 * Collapsed Group Holder
 	 *
 	 * @since 1.0.0
 	 */
-	class Wbcr_FactoryForms457_MoreLinkHolder extends Wbcr_FactoryForms457_Holder {
+	class Wbcr_FactoryForms458_MoreLinkHolder extends Wbcr_FactoryForms458_Holder {
 
 		/**
 		 * A holder type.

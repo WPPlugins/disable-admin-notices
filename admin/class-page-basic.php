@@ -24,11 +24,11 @@ class WDN_Page extends WBCR\Factory_Templates_112\Pages\PageBase {
 	/**
 	 * Requests assets (js and css) for the page.
 	 *
-	 * @param Wbcr_Factory460_ScriptList $scripts
-	 * @param Wbcr_Factory460_StyleList $styles
+	 * @param Wbcr_Factory461_ScriptList $scripts
+	 * @param Wbcr_Factory461_StyleList $styles
 	 *
 	 * @return void
-	 * @see Wbcr_FactoryPages460_AdminPage
+	 * @see Wbcr_FactoryPages461_AdminPage
 	 *
 	 */
 	public function assets( $scripts, $styles ) {

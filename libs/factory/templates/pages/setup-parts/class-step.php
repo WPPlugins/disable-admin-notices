@@ -21,7 +21,7 @@ abstract class Step {
 	protected $page;
 
 	/**
-	 * @var \Wbcr_Factory460_Plugin
+	 * @var \Wbcr_Factory461_Plugin
 	 */
 	protected $plugin;
 
@@ -51,7 +51,7 @@ abstract class Step {
 	 *
 	 * @return void
 	 * @since 1.0.0
-	 * @see   FactoryPages460_AdminPage
+	 * @see   FactoryPages461_AdminPage
 	 *
 	 */
 	public function assets($scripts, $styles)

@@ -24,7 +24,7 @@ class Components extends \WBCR\Factory_Templates_112\Pages\PageBase {
 	 * Mainly used to navigate between pages.
 	 *
 	 * @since 1.0.0
-	 * @see   FactoryPages460_AdminPage
+	 * @see   FactoryPages461_AdminPage
 	 *
 	 * @var string
 	 */
@@ -41,9 +41,9 @@ class Components extends \WBCR\Factory_Templates_112\Pages\PageBase {
 	public $available_for_multisite = true;
 
 	/**
-	 * @param \Wbcr_Factory460_Plugin $plugin
+	 * @param \Wbcr_Factory461_Plugin $plugin
 	 */
-	public function __construct(\Wbcr_Factory460_Plugin $plugin)
+	public function __construct(\Wbcr_Factory461_Plugin $plugin)
 	{
 		$this->menu_title = __('Components', 'wbcr_factory_templates_112');
 		$this->page_menu_short_description = __('More features for plugin', 'wbcr_factory_templates_112');
@@ -58,7 +58,7 @@ class Components extends \WBCR\Factory_Templates_112\Pages\PageBase {
 	 *
 	 * @return void
 	 * @since 1.0.0
-	 * @see   FactoryPages460_AdminPage
+	 * @see   FactoryPages461_AdminPage
 	 *
 	 */
 	public function assets($scripts, $styles)
@@ -68,8 +68,8 @@ class Components extends \WBCR\Factory_Templates_112\Pages\PageBase {
 		$this->styles->add(FACTORY_TEMPLATES_112_URL . '/assets/css/components.css');
 
 		/**
-		 * @param \Wbcr_Factory460_StyleList $styles
-		 * @param \Wbcr_Factory460_ScriptList $scripts
+		 * @param \Wbcr_Factory461_StyleList $styles
+		 * @param \Wbcr_Factory461_ScriptList $scripts
 		 * @since 1.4.0
 		 *
 		 */
@@ -80,10 +80,10 @@ class Components extends \WBCR\Factory_Templates_112\Pages\PageBase {
 	 * We register notifications for some actions
 	 *
 	 * @param                        $notices
-	 * @param \Wbcr_Factory460_Plugin $plugin
+	 * @param \Wbcr_Factory461_Plugin $plugin
 	 *
 	 * @return array
-	 * @see libs\factory\pages\themplates\FactoryPages460_ImpressiveThemplate
+	 * @see libs\factory\pages\themplates\FactoryPages461_ImpressiveThemplate
 	 */
 	public function getActionNotices($notices)
 	{
