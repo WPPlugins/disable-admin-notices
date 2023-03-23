@@ -1,6 +1,6 @@
 <?php
 
-namespace WBCR\Factory_Freemius_148\Entities;
+namespace WBCR\Factory_Freemius_154\Entities;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

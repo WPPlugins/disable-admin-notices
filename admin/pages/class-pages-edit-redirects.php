@@ -61,11 +61,11 @@ class WDAN_Block_Ad_Redirects extends WDN_Page {
 	/**
 	 * Requests assets (js and css) for the page.
 	 *
-	 * @param Wbcr_Factory461_ScriptList $scripts
-	 * @param Wbcr_Factory461_StyleList $styles
+	 * @param Wbcr_Factory466_ScriptList $scripts
+	 * @param Wbcr_Factory466_StyleList $styles
 	 *
 	 * @return void
-	 * @see Wbcr_FactoryPages461_AdminPage
+	 * @see Wbcr_FactoryPages466_AdminPage
 	 *
 	 */
 	public function assets( $scripts, $styles ) {

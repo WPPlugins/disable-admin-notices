@@ -4,11 +4,11 @@
  * Plugin URI: https://clearfy.pro/disable-admin-notices
  * Description: Disable admin notices plugin gives you the option to hide updates warnings and inline notices in the admin panel.
  * Author: Creative Motion <info@cm-wp.com>
- * Version: 1.3.2
+ * Version: 1.3.3
  * Text Domain: disable-admin-notices
  * Domain Path: /languages/
  * Author URI: https://webcraftic.com
- * Framework Version: FACTORY_461_VERSION
+ * Framework Version: FACTORY_466_VERSION
  */
 
 /**
@@ -93,17 +93,17 @@ $wdan_plugin_info = [
 
 	// FRAMEWORK MODULES
 	'load_factory_modules' => [
-		[ 'libs/factory/bootstrap', 'factory_bootstrap_462', 'admin' ],
-		[ 'libs/factory/forms', 'factory_forms_458', 'admin' ],
-		[ 'libs/factory/pages', 'factory_pages_461', 'admin' ],
-		[ 'libs/factory/templates', 'factory_templates_112', 'all' ],
-		[ 'libs/factory/freemius', 'factory_freemius_148', 'all' ],
-		[ 'libs/factory/adverts', 'factory_adverts_138', 'admin' ],
-		//array('libs/factory/logger', 'factory_logger_125', 'all')
+		[ 'libs/factory/bootstrap', 'factory_bootstrap_467', 'admin' ],
+		[ 'libs/factory/forms', 'factory_forms_463', 'admin' ],
+		[ 'libs/factory/pages', 'factory_pages_466', 'admin' ],
+		[ 'libs/factory/templates', 'factory_templates_116', 'all' ],
+		[ 'libs/factory/freemius', 'factory_freemius_154', 'all' ],
+		[ 'libs/factory/adverts', 'factory_adverts_143', 'admin' ],
+		//array('libs/factory/logger', 'factory_logger_130', 'all')
 	],
 ];
 
-$wdan_compatibility = new Wbcr_Factory461_Requirements( __FILE__, array_merge( $wdan_plugin_info, [
+$wdan_compatibility = new Wbcr_Factory466_Requirements( __FILE__, array_merge( $wdan_plugin_info, [
 	'plugin_already_activate'          => defined( 'WDN_PLUGIN_ACTIVE' ),
 	'required_php_version'             => '7.0',
 	'required_wp_version'              => '4.8.0',

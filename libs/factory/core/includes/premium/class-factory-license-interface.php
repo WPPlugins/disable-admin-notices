@@ -1,6 +1,6 @@
 <?php
 
-namespace WBCR\Factory_461\Premium\Interfaces;
+namespace WBCR\Factory_466\Premium\Interfaces;
 
 // Exit if accessed directly
 if ( ! defined( 'ABSPATH' ) ) {

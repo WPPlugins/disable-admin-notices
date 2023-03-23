@@ -20,10 +20,10 @@
 		exit;
 	}
 
-	if( !class_exists('Wbcr_FactoryForms458_ColorAndOpacityControl') ) {
+	if( !class_exists('Wbcr_FactoryForms463_ColorAndOpacityControl') ) {
 	}
 
-	class Wbcr_FactoryForms458_ColorAndOpacityControl extends Wbcr_FactoryForms458_ComplexControl {
+	class Wbcr_FactoryForms463_ColorAndOpacityControl extends Wbcr_FactoryForms463_ComplexControl {
 
 		public $type = 'color-and-opacity';
 
@@ -57,8 +57,8 @@
 				'way' => 'slider'
 			));
 
-			$this->color = new Wbcr_FactoryForms458_ColorControl($options['color'], $form, $provider);
-			$this->opacity = new Wbcr_FactoryForms458_IntegerControl($options['opacity'], $form, $provider);
+			$this->color = new Wbcr_FactoryForms463_ColorControl($options['color'], $form, $provider);
+			$this->opacity = new Wbcr_FactoryForms463_IntegerControl($options['opacity'], $form, $provider);
 
 			$this->innerControls = array($this->color, $this->opacity);
 		}

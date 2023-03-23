@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @package       factory-core
 */
 
-class Wbcr_Factory461_Request {
+class Wbcr_Factory466_Request {
 
 	/**
 	 * @param null $param
