@@ -1,11 +1,10 @@
 === Disable Admin Notices individually  ===
 Tags: notices, notification, notifications, disable, upgrade, nag
 Contributors: themeisle
-Donate link: https://clearfy.pro/disable-admin-notices/
-Requires at least: 5.2
-Tested up to: 6.5
-Requires PHP: 7.0
-Stable tag: trunk
+Requires at least: 5.6
+Tested up to: 6.9
+Requires PHP: 7.4
+Stable tag: 1.4.0
 License: GPLv2
 
 Disable admin notices plugin gives you the option to hide updates warnings and inline notices in the admin panel.
@@ -62,6 +61,20 @@ If you want to help with the translation, please contact me through this site or
 3. Notifications panel (optional)
 
 == Changelog ==
+
+####   Version 1.4.0 (2025-11-05)
+
+Disable Admin Notices plugin has been acquired by Themeisle 🎉
+We’re happy to announce that Themeisle is now the new owner of Disable Admin Notices. This acquisition will help ensure the plugin’s continued development, better support, and exciting new updates in the future.
+
+Your existing setup will continue to work as usual — no action is required on your part.
+
+
+
+= 1.3.6 (05.12.2024) =
+* Added: Compatibility with Wordpress 6.7
+* Fixed: Security issue
+
 = 1.3.5 (22.03.2024) =
 * Added: Compatibility with Wordpress 6.5
 * Added: Compatibility with php 8.3

@@ -1,9 +1,7 @@
 <?php
 /**
  * Этот файл инициализирует этот плагин, как аддон для плагина Clearfy.
- *
- * Файл будет подключен только в плагине Clearfy, используя особый вариант загрузки. Это более простое решение
- * пришло на смену встроенной системы подключения аддонов в фреймворке.
+ * 
  *
  * Github: https://github.com/alexkovalevv
  *
@@ -18,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'WDN_PLUGIN_ACTIVE' ) ) {
-	define( 'WDN_PLUGIN_VERSION', '1.3.5' );
+	define( 'WDN_PLUGIN_VERSION', '1.3.6' );
 	define( 'WDN_TEXT_DOMAIN', 'disable-admin-notices' );
 	define( 'WDN_PLUGIN_ACTIVE', true );
 
