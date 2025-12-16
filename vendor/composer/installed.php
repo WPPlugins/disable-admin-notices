@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'codeinwp/disable-admin-notices',
-        'pretty_version' => 'dev-main',
-        'version' => 'dev-main',
-        'reference' => 'e7c0b9b44879caa03be4b09b10e7730a8bdbdee5',
+        'pretty_version' => 'v1.4.1',
+        'version' => '1.4.1.0',
+        'reference' => '405acbbdaa55364f8da19a19bc118477ebb6836f',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'codeinwp/disable-admin-notices' => array(
-            'pretty_version' => 'dev-main',
-            'version' => 'dev-main',
-            'reference' => 'e7c0b9b44879caa03be4b09b10e7730a8bdbdee5',
+            'pretty_version' => 'v1.4.1',
+            'version' => '1.4.1.0',
+            'reference' => '405acbbdaa55364f8da19a19bc118477ebb6836f',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

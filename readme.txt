@@ -4,7 +4,7 @@ Contributors: themeisle
 Requires at least: 5.6
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2
 
 Disable admin notices plugin gives you the option to hide updates warnings and inline notices in the admin panel.
@@ -61,6 +61,13 @@ If you want to help with the translation, please contact me through this site or
 3. Notifications panel (optional)
 
 == Changelog ==
+
+#####   Version 1.4.1 (2025-12-16)
+
+- Enhanced security
+
+
+
 
 ####   Version 1.4.0 (2025-11-05)
 
