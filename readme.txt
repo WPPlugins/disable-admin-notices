@@ -4,7 +4,7 @@ Contributors: themeisle
 Requires at least: 5.6
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.4.4
+Stable tag: 1.4.5
 License: GPLv2
 
 Disable admin notices and hide dashboard notifications from plugins, themes and core. Hide all notices, selected ones, or show them in a single line.
@@ -76,6 +76,13 @@ No. The plugin only affects standard admin notices and update notifications. Act
 5. Disable admin bar items
 
 == Changelog ==
+
+#####   Version 1.4.5 (2026-05-25)
+
+- Updated dependencies
+
+
+
 
 #####   Version 1.4.4 (2026-04-09)
 
