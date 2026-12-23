@@ -1,3 +1,7 @@
+#####   Version 1.4.11 (2026-12-23)
+
+- Updated dependencies
+
 #####   Version 1.4.10 (2026-11-23)
 
 - Fixed toolbar items reappearing after changing another item.
